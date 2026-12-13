@@ -33,12 +33,21 @@ export const links = {
   gscVerification: envLink("NEXT_PUBLIC_GSC_VERIFICATION"),
 };
 
+/** Header per PLAN.md §6. "Research" waits until that page exists. */
 export const nav = {
   primary: [
-    { href: "/districts", label: "For Districts" },
-    { href: "/educators", label: "For Educators" },
-    { href: "/blog", label: "Blog" },
-    { href: "/about", label: "About" },
+    { href: "/#how-it-works", label: "How it works" },
+    { href: "/shop", label: "Shop" },
+    { href: "/collective", label: "The Collective" },
+    { href: "/districts", label: "For schools" },
   ],
-  cta: { href: "/contact", label: "Request a conversation" },
+  cta: { href: "/free", label: "Get the free starter" },
 };
+
+/** Footer per PLAN.md §6. */
+export const footerNav = [
+  { href: "/about", label: "About" },
+  { href: "/blog", label: "Blog" },
+  { href: "/educators", label: "Free teacher toolkit" },
+  { href: "/contact", label: "Contact" },
+];

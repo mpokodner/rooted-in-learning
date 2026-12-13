@@ -7,13 +7,13 @@ import { COMPANY_NAME, PRODUCT_NAME } from "@/config/site";
 
 export const copy = {
   home: {
-    heroTitle: "See where every student stands, standard by standard.",
+    heroTitle: "Everything you're asked to teach, woven into one plan.",
     heroLead:
-      "A standards-aligned grouping companion for grades 3–8 ELA. Built with teachers, for the classroom they already have.",
-    problemTitle: "A composite score is not a grouping plan.",
+      "Rooted Foundations is a supplemental layer of grades 3–8 ELA and math lessons that works alongside the curriculum your school already chose. Your students' answers decide what's next.",
+    problemTitle: "You were handed a strong curriculum and ten more things to add.",
     problemBody:
-      "When every student in a band gets the same passage, small groups stay too large and instruction stays too general. Teachers already know this. The missing piece is a way to see the next instructional move without extra meetings.",
-    howTitle: "See the standard. Form the group. Teach the next step.",
+      "Culturally responsive teaching, morphology, data literacy, SEL, language supports. Each one arrives as its own initiative. Rooted Foundations weaves them into short lessons that sit beside your adopted materials, so you add a layer instead of rewriting the unit.",
+    howTitle: "Keep your curriculum. Add one layer. Teach the next step.",
     closeTitle: "Request a conversation",
     closeBody: `If you lead assessment, ELA, or multilingual learning, we will walk through how ${PRODUCT_NAME} would sit beside the tools you already use.`,
   },
@@ -35,14 +35,14 @@ export const copy = {
   },
   educators: {
     title: "For educators",
-    lead: "Start with the Claude AI and Cowork guide, or the classroom resources already in the Teachers Pay Teachers shop. Instructional videos and paid products are on the way.",
+    lead: "Free tools for grades 3–8 teachers: the Root & Rise starter, the Claude AI and Cowork guide, and the teacher toolkit. Rooted Foundations lessons are in the shop.",
     guideTitle: "Claude AI and Cowork",
     guideBody:
       "For classroom teachers planning with Claude. Prompt templates and classroom workflows. It is free, and it arrives by email.",
-    tptTitle: "Teachers Pay Teachers",
-    tpt: "Classroom resources you can use this week, from a teacher who is still in the work.",
+    shopTitle: "Rooted Foundations shop",
+    shop: "Grades 3–8 ELA and math lessons that work alongside the curriculum you already teach.",
     comingSoonTitle: "Coming soon",
-    comingSoonBody: "Instructional videos and paid products are in progress. The teacher toolkit below is ready now.",
+    comingSoonBody: "Instructional videos are in progress. The teacher toolkit below is ready now.",
   },
   insights: {
     title: "Blog",
@@ -67,6 +67,6 @@ export const copy = {
     },
   },
   footer: {
-    blurb: `${COMPANY_NAME} builds teacher-facing tools and resources so grouping decisions can match the standard in front of the child.`,
+    blurb: `${COMPANY_NAME} makes Rooted Foundations: grades 3–8 ELA and math lessons that work alongside the curriculum your school already chose.`,
   },
 } as const;

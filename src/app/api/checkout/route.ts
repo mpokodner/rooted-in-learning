@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createCheckoutSession } from "@/lib/stripe";
 import { createClient, createServerSupabaseClient } from "@/lib/supabase-server";
-import { isOnSiteCheckoutEnabled } from "@/lib/commerce";
+import { isShopOpen, MAX_QUANTITY_PER_PRODUCT, SHOP_OPENS_LABEL } from "@/lib/commerce";
 import { isAllowedCheckoutUrl } from "@/lib/safe-url";
 
 /**
@@ -10,10 +10,11 @@ import { isAllowedCheckoutUrl } from "@/lib/safe-url";
  */
 export async function POST(request: NextRequest) {
   try {
-    if (!isOnSiteCheckoutEnabled()) {
+    if (!isShopOpen()) {
       return NextResponse.json(
         {
-          error: "On-site checkout is not available.",
+          success: false,
+          error: `The shop opens ${SHOP_OPENS_LABEL}.`,
           code: "COMMERCE_DISABLED",
         },
         { status: 503 }
@@ -30,13 +31,22 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const productIds = items.map((item: { product_id: string }) => item.product_id);
-    if (productIds.some((id: string) => !id)) {
+    if (items.length > 50) {
+      return NextResponse.json(
+        { success: false, error: "Too many items in one order." },
+        { status: 400 }
+      );
+    }
+
+    const rawIds = items.map((item: { product_id?: unknown }) => item?.product_id);
+    if (rawIds.some((id: unknown) => typeof id !== "string" || !id)) {
       return NextResponse.json(
         { success: false, error: "Each item must include a product_id." },
         { status: 400 }
       );
     }
+    // Digital licenses: one of each product per order, whatever the client sent.
+    const productIds = Array.from(new Set(rawIds as string[]));
 
     const supabase = createServerSupabaseClient();
     const { data: products, error: dbError } = await supabase
@@ -73,9 +83,9 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const lineItems = items.map((item: { product_id: string; quantity?: number }) => ({
-      priceId: productMap.get(item.product_id)!.stripe_price_id as string,
-      quantity: item.quantity || 1,
+    const lineItems = productIds.map((id) => ({
+      priceId: productMap.get(id)!.stripe_price_id as string,
+      quantity: MAX_QUANTITY_PER_PRODUCT,
     }));
 
     const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.therootedlearner.com";

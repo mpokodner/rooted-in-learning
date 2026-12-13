@@ -5,8 +5,22 @@ import { createClient } from "@/lib/supabase";
 import { useAuth } from "./useAuth";
 import type { CartItem, Product } from "@/types";
 
+const CART_EVENT = "ril-cart-change";
+
+function announceCartChange() {
+  try {
+    window.dispatchEvent(new Event(CART_EVENT));
+  } catch {
+    // window unavailable (server render)
+  }
+}
+
 /**
  * Shopping cart hook.
+ * - Digital licenses: one of each product. Adding a product that is already
+ *   in the cart leaves it as is.
+ * - Every instance re-reads the cart when another instance changes it, so the
+ *   header count stays in step with the shop and cart pages.
  * - Authenticated users: cart stored in Supabase (syncs across devices)
  * - Guests: cart stored in localStorage
  */
@@ -30,61 +44,62 @@ export function useCart() {
       setItems((data as CartItem[]) || []);
     } else {
       // Fetch from localStorage
-      const stored = localStorage.getItem("ril_cart");
-      setItems(stored ? JSON.parse(stored) : []);
+      try {
+        const stored = localStorage.getItem("ril_cart");
+        const parsed = stored ? JSON.parse(stored) : [];
+        setItems(Array.isArray(parsed) ? parsed : []);
+      } catch {
+        setItems([]);
+      }
     }
 
     setLoading(false);
   }, [isAuthenticated, user, supabase]);
 
   useEffect(() => {
-    fetchCart();
+    // Deferred so the first read doesn't set state synchronously in the effect.
+    void Promise.resolve().then(fetchCart);
+    const onChange = () => {
+      fetchCart();
+    };
+    window.addEventListener(CART_EVENT, onChange);
+    window.addEventListener("storage", onChange);
+    return () => {
+      window.removeEventListener(CART_EVENT, onChange);
+      window.removeEventListener("storage", onChange);
+    };
   }, [fetchCart]);
 
   // ─── Add to cart ───
   async function addItem(product: Product, quantity: number = 1) {
+    if (items.some((i) => i.product_id === product.id)) {
+      return;
+    }
     if (isAuthenticated && user && supabase) {
-      // Check if already in cart
-      const existing = items.find((i) => i.product_id === product.id);
-      if (existing) {
-        await supabase
-          .from("cart_items")
-          .update({ quantity: existing.quantity + quantity })
-          .eq("id", existing.id);
-      } else {
-        await supabase.from("cart_items").insert({
-          user_id: user.id,
-          product_id: product.id,
-          quantity,
-        });
-      }
+      await supabase.from("cart_items").insert({
+        user_id: user.id,
+        product_id: product.id,
+        quantity: Math.min(quantity, 1),
+      });
     } else {
       // localStorage cart
-      const existing = items.find((i) => i.product_id === product.id);
-      let updated: CartItem[];
-      if (existing) {
-        updated = items.map((i) =>
-          i.product_id === product.id
-            ? { ...i, quantity: i.quantity + quantity }
-            : i
-        );
-      } else {
-        const newItem: CartItem = {
-          id: crypto.randomUUID(),
-          user_id: "guest",
-          product_id: product.id,
-          quantity,
-          created_at: new Date().toISOString(),
-          product,
-        };
-        updated = [...items, newItem];
-      }
+      const newItem: CartItem = {
+        id: crypto.randomUUID(),
+        user_id: "guest",
+        product_id: product.id,
+        quantity: Math.min(quantity, 1),
+        created_at: new Date().toISOString(),
+        product,
+      };
+      const updated = [...items, newItem];
       localStorage.setItem("ril_cart", JSON.stringify(updated));
       setItems(updated);
+      announceCartChange();
       return;
     }
 
     await fetchCart();
+    announceCartChange();
   }
 
   // ─── Update quantity ───
@@ -104,10 +119,12 @@ export function useCart() {
       );
       localStorage.setItem("ril_cart", JSON.stringify(updated));
       setItems(updated);
+      announceCartChange();
       return;
     }
 
     await fetchCart();
+    announceCartChange();
   }
 
   // ─── Remove from cart ───
@@ -118,10 +135,12 @@ export function useCart() {
       const updated = items.filter((i) => i.id !== itemId);
       localStorage.setItem("ril_cart", JSON.stringify(updated));
       setItems(updated);
+      announceCartChange();
       return;
     }
 
     await fetchCart();
+    announceCartChange();
   }
 
   // ─── Clear cart ───
@@ -132,6 +151,7 @@ export function useCart() {
       localStorage.removeItem("ril_cart");
     }
     setItems([]);
+    announceCartChange();
   }
 
   // ─── Computed values ───

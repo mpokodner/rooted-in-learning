@@ -1,17 +1,20 @@
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import "./home.css";
 import { client } from "@/sanity/lib/client";
 import { blogPostsQuery } from "@/sanity/lib/queries";
 import type { BlogPostCard } from "@/sanity/lib/types";
 import BlogCard from "@/components/blog/BlogCard";
-import BentoNewsletter from "@/components/BentoNewsletter";
-import AlignedSamplePanel from "@/components/aligned/AlignedSamplePanel";
+import StarterSignup from "@/components/shop/StarterSignup";
 import { copy } from "@/content/site-copy";
-import { PRODUCT_NAME } from "@/config/site";
+import { SERIES } from "@/lib/shop";
+import { isShopOpen, SHOP_OPENS_LABEL } from "@/lib/commerce";
+
+const TITLE = "Rooted Foundations — grades 3–8 lessons that work alongside your curriculum";
 
 export const metadata: Metadata = {
-  title: `${PRODUCT_NAME} — grouping from what students can do`,
+  title: { absolute: TITLE },
   description: copy.home.heroLead,
   alternates: { canonical: "/" },
   openGraph: {
@@ -19,14 +22,14 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "/",
     siteName: "The Rooted Learner",
-    title: `${PRODUCT_NAME} — grouping from what students can do`,
+    title: TITLE,
     description: copy.home.heroLead,
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "The Rooted Learner - EdTech Solutions",
+        alt: "The Rooted Learner",
       },
     ],
   },
@@ -34,30 +37,22 @@ export const metadata: Metadata = {
 
 export const revalidate = 60;
 
-const offerings = [
+const steps = [
   {
-    audience: "Districts",
-    title: PRODUCT_NAME,
-    body: "Turn assessment evidence into instructional groups teachers can use this week.",
-    href: "/aligned",
+    title: "Start from your unit",
+    body: "Every lesson names the Common Core standard and the kind of unit it supports, so you know where it fits before you open it.",
   },
   {
-    audience: "Districts",
-    title: "English Language Development overlays",
-    body: "ELD overlays for any text, custom-made upon request for your district’s HQIM.",
-    href: "/districts",
+    title: "Add one layer, not a new lesson",
+    body: "Ten to twenty minutes, or one weekly lesson. Morphology, data, SEL and language supports, woven into what you already teach.",
   },
   {
-    audience: "Districts",
-    title: "HallPass",
-    body: "Student movement management built to sit beside the systems you already run.",
-    href: "/for-districts/hallpass",
+    title: "Reach every learner at grade level",
+    body: "Three tiers and sentence frames for multilingual learners. Same text, same target, a different way in.",
   },
   {
-    audience: "Educators",
-    title: "Harness AI without the burnout",
-    body: "How to use AI to save time and keep professional judgment in the teacher’s hands.",
-    href: "/educators",
+    title: "Let their answers decide what's next",
+    body: "Each lesson ends with a next-steps guide built from the mistakes students actually make.",
   },
 ];
 
@@ -69,81 +64,126 @@ export default async function Home() {
   } catch (error) {
     console.error("Home", { error });
   }
+  const shopOpen = isShopOpen();
 
   return (
     <>
-      <section className="home-hero" aria-labelledby="home-hero-title">
-        <div className="container home-hero-copy">
-          <p className="home-eyebrow">Teacher-facing grouping for grades 3–8 ELA</p>
-          <h1 id="home-hero-title">
-            See where every student stands,{" "}
-            <em>standard by standard.</em>
+      <section className="rf-hero" aria-labelledby="home-hero-title">
+        <div className="container">
+          <span className="rf-eyebrow">Rooted Foundations · grades 3–8 ELA and math</span>
+          <h1 id="home-hero-title" className="mt-3">
+            Everything you&apos;re asked to teach, <em>woven into one plan.</em>
           </h1>
           <p className="lead">{copy.home.heroLead}</p>
           <div className="btn-row">
-            <Link href="/contact" className="btn btn-terra btn-lg" data-track="cta_conversation">
-              Request a conversation
+            <Link href="/free" className="btn btn-terra btn-lg" data-track="starter_cta_click" data-track-location="home_hero">
+              Get the free starter
             </Link>
-            <Link href="/aligned" className="btn btn-outline btn-lg" data-track="pilot_cta_click" data-track-location="hero" data-track-category="aligned">
-              See {PRODUCT_NAME}
+            <Link href="/shop" className="btn btn-outline btn-lg" data-track="shop_cta_click" data-track-location="home_hero">
+              {shopOpen ? "Visit the shop" : "See what's coming"}
             </Link>
           </div>
-        </div>
-        <div className="container home-hero-panel">
-          <AlignedSamplePanel />
+          {!shopOpen ? (
+            <p className="rf-launch-note">The shop opens {SHOP_OPENS_LABEL}.</p>
+          ) : null}
         </div>
       </section>
 
-      <section className="home-gaps" aria-labelledby="home-gaps-title">
+      <section id="how-it-works" className="section section--paper" aria-labelledby="how-title">
         <div className="container">
-          <div className="home-gaps-card">
-            <div className="home-gaps-head">
-              <p className="home-eyebrow">Proof of concept · {PRODUCT_NAME}</p>
-              <h2 id="home-gaps-title">See the gaps your current reports hide.</h2>
-            </div>
-            <div className="home-gaps-grid">
-              {[
-                { code: "RL.5.1", value: "82%", label: "Quote accurately from a text", tone: "ok" },
-                { code: "RL.5.2", value: "64%", label: "Determine a theme", tone: "mid" },
-                { code: "RI.5.3", value: "51%", label: "Explain relationships between ideas", tone: "mid" },
-                { code: "RI.5.8", value: "38%", label: "Reasons and evidence", tone: "low" },
-              ].map((item) => (
-                <article key={item.code} className={`home-gap-tile home-gap-tile--${item.tone}`}>
-                  <p className="home-gap-code">{item.code}</p>
-                  <p className="home-gap-value">{item.value}</p>
-                  <p className="home-gap-label">{item.label}</p>
-                </article>
-              ))}
-            </div>
-            <p className="home-gaps-note">
-              RI.5.8 is below 50% across all three classes. Suggested next step: reteach with evidence sentence frames.
-              <span>Sample data</span>
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="home-offerings" aria-labelledby="home-offerings-title">
-        <div className="container">
-          <h2 id="home-offerings-title" className="sr-only">
-            What we offer districts and educators
+          <span className="rf-eyebrow">How it works</span>
+          <h2 id="how-title" className="h-lg mt-3" style={{ maxWidth: "24ch" }}>
+            {copy.home.howTitle}
           </h2>
-          <div className="home-offerings-grid">
-            {offerings.map((item) => (
-              <Link key={item.title} href={item.href} className="home-offering">
-                <span>{item.audience}</span>
-                <h3>{item.title}</h3>
-                <p>{item.body}</p>
-              </Link>
+          <p className="lead mt-3" style={{ maxWidth: "60ch" }}>
+            {copy.home.problemBody}
+          </p>
+          <div className="rf-steps">
+            {steps.map((s) => (
+              <div key={s.title} className="rf-step">
+                <h3>{s.title}</h3>
+                <p>{s.body}</p>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      <BentoNewsletter />
+      <section className="section section--beige" aria-labelledby="series-title">
+        <div className="container">
+          <span className="rf-eyebrow">The collection</span>
+          <h2 id="series-title" className="h-lg mt-3">
+            Four series. One way of teaching.
+          </h2>
+          <div className="series-grid">
+            {SERIES.map((s) => (
+              <article
+                key={s.slug}
+                className="series-tile"
+                style={{ "--series-accent": s.accent } as CSSProperties}
+              >
+                <span className="series-chip">{s.subject}</span>
+                <h3>{s.name}</h3>
+                <p className="series-line">{s.line}</p>
+                <p>{s.body}</p>
+              </article>
+            ))}
+          </div>
+          <div className="btn-row mt-4">
+            <Link href="/shop" className="btn btn-primary">
+              Browse the shop
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="rf-band" aria-labelledby="home-starter">
+        <div className="container rf-band-inner">
+          <div>
+            <h2 id="home-starter">Try it Monday, free</h2>
+            <p className="mt-3">
+              The Root &amp; Rise starter gives you ten trauma-informed openings and closings that
+              slot into any lesson. It&apos;s the fastest way to see how Rooted Foundations works.
+            </p>
+          </div>
+          <StarterSignup location="home" tone="dark" />
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="home-paths">
+        <div className="container">
+          <h2 id="home-paths" className="sr-only">
+            More from The Rooted Learner
+          </h2>
+          <div className="grid grid-2">
+            <article className="card">
+              <span className="rf-eyebrow">Coming spring 2027</span>
+              <h3 className="h-md mt-3">The Rooted Collective</h3>
+              <p className="muted mt-3">
+                A membership for teachers who want the full library, weekly teacher-reviewed
+                passage sets and a monthly live session. We design, review and share our own work.
+              </p>
+              <Link href="/collective" className="link-arrow mt-3">
+                Learn about the Collective
+              </Link>
+            </article>
+            <article className="card">
+              <span className="rf-eyebrow">For schools</span>
+              <h3 className="h-md mt-3">Support your HQIM, don&apos;t replace it</h3>
+              <p className="muted mt-3">
+                School licenses, PD and an implementation audit that help teachers use your adopted
+                curriculum more faithfully.
+              </p>
+              <Link href="/districts" className="link-arrow mt-3">
+                For schools
+              </Link>
+            </article>
+          </div>
+        </div>
+      </section>
 
       {latestPosts.length > 0 && (
-        <section className="home-blog section">
+        <section className="home-blog section section--beige">
           <div className="container">
             <div className="home-blog-header">
               <span className="home-eyebrow">From the field</span>
@@ -170,11 +210,11 @@ export default async function Home() {
       <section className="home-founder" aria-labelledby="home-founder-title">
         <div className="container home-founder-inner">
           <div>
-            <h2 id="home-founder-title">Built by an educator who also writes the code.</h2>
-            <p>Michelle Pokodner · 1–8 educator · curricular solutions architect</p>
+            <h2 id="home-founder-title">Made by a teacher who&apos;s been in your seat.</h2>
+            <p>Michelle Pokodner · Curriculum Specialist and Founder, The Rooted Learner</p>
           </div>
-          <Link href="/contact" className="btn btn-lg home-founder-cta" data-track="cta_founder">
-            Request a conversation
+          <Link href="/about" className="btn btn-lg home-founder-cta">
+            Read my story
           </Link>
         </div>
       </section>

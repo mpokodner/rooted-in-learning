@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { copy } from "@/content/site-copy";
-import { links } from "@/config/site";
+import Link from "next/link";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import NewsletterForm from "@/components/NewsletterForm";
@@ -71,21 +71,18 @@ export default async function EducatorsPage() {
               <p className="muted mt-3">{copy.forms.studentNotice}</p>
             </article>
 
-            <article className="card reveal" id="tpt">
+            <article className="card reveal" id="shop">
               <span className="eyebrow">Shop</span>
-              <h2 className="h-lg mt-3">{copy.educators.tptTitle}</h2>
-              <p className="lead mt-3">{copy.educators.tpt}</p>
-              <a
-                href={links.tpt}
-                className="btn btn-outline btn-lg mt-4"
-                target="_blank"
-                rel="noopener noreferrer"
-                data-track="tpt_outbound_click"
-                data-track-location="educators"
-                data-track-category="tpt"
-              >
-                Browse Free + Paid Resources on TpT
-              </a>
+              <h2 className="h-lg mt-3">{copy.educators.shopTitle}</h2>
+              <p className="lead mt-3">{copy.educators.shop}</p>
+              <div className="btn-row mt-4">
+                <Link href="/shop" className="btn btn-outline btn-lg">
+                  Browse the shop
+                </Link>
+                <Link href="/free" className="btn btn-terra btn-lg">
+                  Get the free starter
+                </Link>
+              </div>
             </article>
           </div>
         </div>
@@ -96,7 +93,7 @@ export default async function EducatorsPage() {
           <div className="section-head" style={{ maxWidth: "60ch" }}>
             <span className="eyebrow">{copy.educators.comingSoonTitle}</span>
             <h2 id="coming-soon-title" className="h-lg mt-3">
-              Instructional videos and paid products
+              Instructional videos
             </h2>
             <p className="muted mt-3">{copy.educators.comingSoonBody}</p>
           </div>

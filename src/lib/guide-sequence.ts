@@ -1,5 +1,4 @@
 import { getResend, FROM_EMAIL } from "@/lib/resend";
-import { links } from "@/config/site";
 import { getUnsubscribeUrl } from "@/lib/unsubscribe";
 
 function siteUrl(): string {
@@ -39,7 +38,7 @@ export async function sendGuideWelcome(email: string): Promise<void> {
           <p>Thanks for asking. This is the downloadable guide for planning with Claude and Cowork — prompt templates and classroom workflows from inside a 1–8 classroom.</p>
           ${button(`${origin}/freebies/claude-ai-guide.pdf`, "Download the Claude AI guide")}
           <p>Two short notes follow this one. The next is a way to use AI beside the lesson you already planned. The one after that is about putting high-quality instructional materials to work without rewriting them.</p>
-          <p>Until then, the <a href="${origin}/blog" style="color: #5C6B4A;">blog</a> has field notes, and the <a href="${links.tpt}" style="color: #5C6B4A;">Teachers Pay Teachers shop</a> has resources you can use this week.</p>
+          <p>Until then, the <a href="${origin}/blog" style="color: #5C6B4A;">blog</a> has field notes, and the <a href="${origin}/free" style="color: #5C6B4A;">free Root &amp; Rise starter</a> gives you ten openings and closings for any lesson.</p>
         `,
       ),
     });
@@ -94,8 +93,8 @@ export async function sendGuideHqimNote(email: string): Promise<void> {
           <h1 style="color: #1a1a1a; font-size: 24px;">Implementation is the missing layer</h1>
           <p>A strong curriculum still fails the student who cannot get into the text on day one. The usual fix is a quieter one: the teacher rewrites the passage into something easier. That lowers the ceiling.</p>
           <p>The work I trust is an overlay. Same text. A way in for multilingual learners. One next step you can teach this week, mapped to the materials the school already adopted.</p>
-          <p>The shop is where those classroom pieces live right now. The blog is where I write about trying them.</p>
-          ${button(links.tpt, "Visit the TPT shop")}
+          <p>That's what Rooted Foundations is: grades 3–8 ELA and math lessons that sit beside the curriculum your school already chose. The shop is where they live. The blog is where I write about trying them.</p>
+          ${button(`${origin}/shop`, "Visit the shop")}
           <p><a href="${origin}/blog" style="color: #5C6B4A;">Read the blog</a></p>
         `,
       ),

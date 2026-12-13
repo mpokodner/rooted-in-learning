@@ -1,34 +1,21 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Shop",
+  title: "Shop Rooted Foundations lessons for grades 3–8",
   description:
-    "WIDA-aligned ELD overlays, formative assessment kits, AI prompt libraries, and Science of Reading intervention guides. Designed at the district level, usable at the classroom level.",
-  keywords: [
-    "ELD resources",
-    "WIDA-aligned curriculum",
-    "multilingual learner resources",
-    "formative assessment kits",
-    "Science of Reading",
-    "AI prompt library educators",
-    "curriculum tools K-12",
-  ],
+    "Supplemental grades 3–8 ELA and math lessons that work alongside your adopted curriculum: Word Roots Lab, Data Roots, Root & Rise and Rooted Readers. Digital downloads.",
   alternates: {
     canonical: "/shop",
   },
   openGraph: {
-    title: "Shop — The Rooted Learner",
+    title: "Shop Rooted Foundations — The Rooted Learner",
     description:
-      "Curriculum tools built for the classrooms that need them most. WIDA-aligned overlays, assessment kits, and intervention guides.",
+      "Lessons that fit beside the curriculum you already teach. Grades 3–8 ELA and math, with a next step from your students' answers.",
     type: "website",
   },
   twitter: { card: "summary_large_image" },
 };
 
-export default function TeacherShopLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function ShopLayout({ children }: { children: React.ReactNode }) {
   return children;
 }

@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { flags, nav } from "@/config/site";
+import HeaderCart from "@/components/shop/HeaderCart";
 
 const MenuIcon = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
@@ -103,8 +104,9 @@ export default function SiteHeader() {
           </nav>
 
           <div className="header-actions">
+            <HeaderCart />
             <span className="header-cta">
-              <Link href={nav.cta.href} className="btn btn-primary">
+              <Link href={nav.cta.href} className="btn btn-terra" data-track="starter_cta_click" data-track-location="header">
                 {nav.cta.label}
               </Link>
             </span>
@@ -154,6 +156,9 @@ export default function SiteHeader() {
               {item.label}
             </Link>
           ))}
+          <Link href="/cart" onClick={closeMobile}>
+            Cart
+          </Link>
           <Link href={nav.cta.href} onClick={closeMobile}>
             {nav.cta.label}
           </Link>

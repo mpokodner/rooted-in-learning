@@ -11,6 +11,7 @@ const NAV_ITEMS = [
   { href: "/admin/leads", label: "Leads" },
   { href: "/admin/waitlist", label: "Waitlist" },
   { href: "/admin/analytics", label: "Analytics" },
+  { href: "/admin/portfolio", label: "Portfolio" },
   { href: "/admin/vault", label: "Idea Vault" },
   { href: "/admin/architect", label: "Idea Architect" },
 ];

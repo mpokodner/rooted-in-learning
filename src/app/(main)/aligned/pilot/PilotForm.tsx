@@ -84,7 +84,7 @@ export default function PilotForm() {
         <h2 className="h-lg">Thanks. You are on the pilot interest list.</h2>
         <p className="lead mt-3">
           We will write you at the email you gave. This list is not an enrollment.
-          You can read how AlignED works on the <Link href="/aligned">product page</Link>.
+          You can read how AlignED works on the <Link href="/whats-next">What&apos;s Next page</Link>.
         </p>
       </div>
     );

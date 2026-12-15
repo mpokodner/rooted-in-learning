@@ -2,7 +2,11 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { links } from "@/config/site";
+import { flags } from "@/config/site";
+import { copy } from "@/content/site-copy";
+import NewsletterForm from "@/components/NewsletterForm";
+import ShopProductGrid from "@/components/ShopProductGrid";
+import { shopProducts } from "@/lib/shop";
 
 const categories = [
   { id: "all", label: "All" },
@@ -19,7 +23,44 @@ const sortOptions = [
   { value: "name", label: "Name A–Z" },
 ];
 
-export default function ShopPage() {
+function ShopLaunch() {
+  return (
+    <section className="section hero" id="launch-list" aria-labelledby="shop-heading">
+      <div className="container container--narrow">
+        <div className="section-head">
+          <span className="eyebrow">{copy.shop.collection}</span>
+          <h1 id="shop-heading" className="h-xl mt-3">
+            {copy.shop.launchHeading}
+          </h1>
+          <p className="lead mt-3">{copy.shop.launchBody}</p>
+          <div className="mt-4">
+            <NewsletterForm
+              source="shop-launch"
+              buttonText="Join the list"
+              sendFreebie={false}
+              tag="launch"
+              formClassName="footer-form footer-form--light"
+              inputClassName=""
+              buttonClassName="btn btn-terra"
+              trackLocation="shop_launch"
+            />
+          </div>
+          <p className="muted mt-3">{copy.forms.studentNotice}</p>
+          <div className="btn-row mt-4">
+            <Link href="/blog" className="btn btn-outline">
+              Read the blog
+            </Link>
+            <Link href="/whats-next" className="btn btn-outline">
+              Explore the AlignED pilot
+            </Link>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ShopCatalog() {
   const [activeCategory, setActiveCategory] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [sortBy, setSortBy] = useState("featured");
@@ -112,57 +153,16 @@ export default function ShopPage() {
 
       <section className="section--tight">
         <div className="container">
-          <div className="card reveal text-center" style={{ padding: "clamp(2rem, 4vw, 3rem)" }}>
-            <div className="card-icon card-icon--terra" style={{ marginInline: "auto" }}>
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.6"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4" />
-                <circle cx="12" cy="12" r="3" />
-              </svg>
+          {shopProducts.length > 0 ? (
+            <ShopProductGrid />
+          ) : (
+            <div className="card reveal text-center" style={{ padding: "clamp(2rem, 4vw, 3rem)" }}>
+              <h2 className="h-md mt-3">Resources are on the way</h2>
+              <p className="muted mt-3 mx-auto" style={{ maxWidth: "48ch" }}>
+                Grades 3–8 ELA and math resources that work alongside the curriculum you already have.
+              </p>
             </div>
-            <h2 className="h-md mt-3">We&apos;re Growing Our Shop</h2>
-            <p className="muted mt-3 mx-auto" style={{ maxWidth: "48ch" }}>
-              New roots are taking hold. Standards-aligned resources, WIDA overlays,
-              assessment kits, and AI prompt libraries for educators are on the way.
-              Check back soon or browse what&apos;s available now on{" "}
-              <a href={links.tpt} target="_blank" rel="noopener noreferrer" data-track="tpt_outbound_click" data-track-location="shop" data-track-category="tpt">
-                Teachers Pay Teachers
-              </a>
-              .
-            </p>
-            <div className="btn-row mt-4" style={{ justifyContent: "center" }}>
-              <a
-                href={links.tpt}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-outline"
-                data-track="tpt_outbound_click"
-                data-track-location="shop"
-                data-track-category="tpt"
-              >
-                Browse Free + Paid Resources on TpT
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth={2}
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M5 12h14" />
-                  <path d="m13 6 6 6-6 6" />
-                </svg>
-              </a>
-            </div>
-          </div>
+          )}
         </div>
       </section>
 
@@ -204,4 +204,9 @@ export default function ShopPage() {
       </section>
     </>
   );
+}
+
+export default function ShopPage() {
+  if (!flags.shopOpen) return <ShopLaunch />;
+  return <ShopCatalog />;
 }

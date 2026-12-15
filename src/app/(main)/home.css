@@ -995,3 +995,101 @@
     transition: none;
   }
 }
+
+.home-hero-split {
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: center;
+}
+
+.home-hero-split .home-hero-copy {
+  text-align: left;
+  margin-inline: 0;
+  max-width: none;
+}
+
+.home-hero-split .home-hero-copy .lead {
+  margin-inline: 0;
+}
+
+.home-hero-split .home-hero-copy .btn-row {
+  justify-content: flex-start;
+}
+
+.home-hero-visual img {
+  width: 100%;
+  height: auto;
+  border-radius: 1.25rem;
+}
+
+.home-launch {
+  background: var(--white);
+  border-block: 1px solid var(--border-beige);
+}
+
+.home-final {
+  background: var(--beige-bg);
+}
+
+.home-framework-grid,
+.home-series-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.home-framework-card h3,
+.home-series h3 {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  margin-bottom: 0.35rem;
+}
+
+.home-series {
+  background: var(--white);
+  border: 1px solid var(--border-beige);
+  border-top: 4px solid var(--earth);
+  border-radius: 1rem;
+  padding: 1.25rem;
+}
+
+.home-series--math { border-top-color: var(--terracotta); }
+.home-series--sel { border-top-color: var(--earth-dark); }
+.home-series--read { border-top-color: var(--terracotta-dark); }
+
+.home-michelle {
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.home-michelle img {
+  width: 100%;
+  max-width: 18rem;
+  height: auto;
+  border-radius: 1.25rem;
+}
+
+.home-michelle-lines {
+  margin: 1rem 0 1.25rem;
+  padding-left: 1.1rem;
+}
+
+.home-michelle-lines li + li {
+  margin-top: 0.35rem;
+}
+
+@media (min-width: 800px) {
+  .home-framework-grid { grid-template-columns: repeat(2, 1fr); }
+  .home-series-grid { grid-template-columns: repeat(2, 1fr); }
+  .home-michelle { grid-template-columns: auto 1fr; }
+}
+
+@media (min-width: 900px) {
+  .home-hero-split { grid-template-columns: minmax(0, 1.15fr) minmax(16rem, 0.85fr); }
+}
+
+@media (min-width: 1100px) {
+  .home-framework-grid,
+  .home-series-grid { grid-template-columns: repeat(4, 1fr); }
+  .home-framework-grid { grid-template-columns: repeat(5, 1fr); }
+}

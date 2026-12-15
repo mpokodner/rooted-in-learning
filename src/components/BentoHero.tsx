@@ -5,7 +5,7 @@ import { PRODUCT_NAME } from "@/config/site";
 export default function BentoHero() {
   return (
     <section className="bento-hero">
-      <Link href="/aligned" className="bento-tile bento-tile--hero">
+      <Link href="/whats-next" className="bento-tile bento-tile--hero">
         <Image
           src="/images/teachers-hero.png"
           alt="Tree ring cross-section illustration with equity, wholeness, innovation"
@@ -61,7 +61,7 @@ export default function BentoHero() {
             <path d="M16 10a4 4 0 0 1-8 0" />
           </svg>
           <h2>For educators</h2>
-          <p>Claude guide, the TPT shop, and the teacher toolkit</p>
+          <p>Claude guide and the teacher toolkit</p>
         </div>
         <svg className="bento-tile-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <line x1="7" y1="17" x2="17" y2="7" />
@@ -71,7 +71,6 @@ export default function BentoHero() {
           <span className="bento-hover-eyebrow">Classroom-ready</span>
           <ul>
             <li>Claude AI and Cowork guide</li>
-            <li>Teachers Pay Teachers shop</li>
             <li>Teacher toolkit</li>
           </ul>
         </div>

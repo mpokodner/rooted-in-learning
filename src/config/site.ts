@@ -13,13 +13,10 @@ export const flags = {
   alignedRedirects: envFlag("NEXT_PUBLIC_ALIGNED_REDIRECTS"),
   hallpassPublic: envFlag("NEXT_PUBLIC_HALLPASS_PUBLIC"),
   iaRedirects: envFlag("NEXT_PUBLIC_IA_REDIRECTS"),
+  shopOpen: envFlag("NEXT_PUBLIC_SHOP_OPEN"),
 };
 
 export const links = {
-  tpt: envLink(
-    "NEXT_PUBLIC_TPT_URL",
-    "https://www.teacherspayteachers.com/store/the-rooted-learner-classroom",
-  ),
   youtube: envLink(
     "NEXT_PUBLIC_YOUTUBE_URL",
     "https://www.youtube.com/@TheRootedLearner",
@@ -35,8 +32,9 @@ export const links = {
 
 export const nav = {
   primary: [
-    { href: "/districts", label: "For Districts" },
-    { href: "/educators", label: "For Educators" },
+    { href: "/", label: "Home" },
+    { href: "/shop", label: "Shop" },
+    { href: "/whats-next", label: "What's Next" },
     { href: "/blog", label: "Blog" },
     { href: "/about", label: "About" },
   ],

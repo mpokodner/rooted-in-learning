@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { flags, links, nav, PRODUCT_NAME } from "@/config/site";
+import { nav } from "@/config/site";
 import { copy } from "@/content/site-copy";
 import CookieSettings from "@/components/ui/CookieSettings";
 
@@ -99,75 +99,21 @@ export default function SiteFooter() {
                   <Link href={item.href}>{item.label}</Link>
                 </li>
               ))}
-              {flags.hallpassPublic ? (
-                <li>
-                  <Link href="/for-districts/hallpass">HallPass</Link>
-                </li>
-              ) : null}
             </ul>
           </div>
 
-          <div className="footer-col">
-            <h4>Connect</h4>
-            <ul>
-              <li>
-                <Link href="/contact">{nav.cta.label}</Link>
-              </li>
-              {links.tpt ? (
-                <li>
-                  <a href={links.tpt} rel="noopener noreferrer" target="_blank" data-track="tpt_outbound_click" data-track-location="footer" data-track-category="tpt">
-                    Visit the TpT shop
-                  </a>
-                </li>
-              ) : null}
-              {links.linkedin ? (
-                <li>
-                  <a href={links.linkedin} rel="noopener noreferrer" target="_blank" data-track="linkedin_click" data-track-location="footer" data-track-category="linkedin">
-                    LinkedIn
-                  </a>
-                </li>
-              ) : null}
-              {links.youtube ? (
-                <li>
-                  <a href={links.youtube} rel="noopener noreferrer" target="_blank" data-track="youtube_outbound_click" data-track-location="footer" data-track-category="youtube">
-                    YouTube
-                  </a>
-                </li>
-              ) : null}
-            </ul>
-          </div>
-
-          <div className="footer-col">
-            <h4>Legal</h4>
-            <ul>
-              <li>
-                <Link href="/trust">Data & trust</Link>
-              </li>
-              <li>
-                <Link href="/privacy">Privacy</Link>
-              </li>
-              <li>
-                <Link href="/terms">Terms</Link>
-              </li>
-              <li>
-                <Link href="/accessibility">Accessibility</Link>
-              </li>
-              <li>
-                <Link href="/ai-ethics">AI Ethics</Link>
-              </li>
-            </ul>
-          </div>
         </div>
       </div>
 
       <div className="footer-bottom">
         <div className="container">
           <p suppressHydrationWarning>
-            &copy; {new Date().getFullYear()} The Rooted Learner
+            &copy; {new Date().getFullYear()} The Rooted Learner LLC
           </p>
           <div className="footer-legal">
+            <Link href="/terms">Terms of Use</Link>
+            <Link href="/privacy">Privacy</Link>
             <CookieSettings />
-            <span>{PRODUCT_NAME}</span>
           </div>
         </div>
       </div>

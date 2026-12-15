@@ -1,3 +1,6 @@
+import fs from "fs";
+import path from "path";
+import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import "./home.css";
@@ -5,13 +8,17 @@ import { client } from "@/sanity/lib/client";
 import { blogPostsQuery } from "@/sanity/lib/queries";
 import type { BlogPostCard } from "@/sanity/lib/types";
 import BlogCard from "@/components/blog/BlogCard";
-import BentoNewsletter from "@/components/BentoNewsletter";
-import AlignedSamplePanel from "@/components/aligned/AlignedSamplePanel";
+import NewsletterForm from "@/components/NewsletterForm";
+import ShopProductGrid from "@/components/ShopProductGrid";
 import { copy } from "@/content/site-copy";
-import { PRODUCT_NAME } from "@/config/site";
+import { flags } from "@/config/site";
+import { seriesTiles, shopProducts } from "@/lib/shop";
+
+const headshotExists = fs.existsSync(path.join(process.cwd(), "public", "headshot.jpg"));
+const shopIsOpen = flags.shopOpen && shopProducts.length > 0;
 
 export const metadata: Metadata = {
-  title: `${PRODUCT_NAME} — grouping from what students can do`,
+  title: copy.home.heroTitle,
   description: copy.home.heroLead,
   alternates: { canonical: "/" },
   openGraph: {
@@ -19,14 +26,14 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "/",
     siteName: "The Rooted Learner",
-    title: `${PRODUCT_NAME} — grouping from what students can do`,
+    title: copy.home.heroTitle,
     description: copy.home.heroLead,
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "The Rooted Learner - EdTech Solutions",
+        alt: "The Rooted Learner",
       },
     ],
   },
@@ -34,32 +41,20 @@ export const metadata: Metadata = {
 
 export const revalidate = 60;
 
-const offerings = [
-  {
-    audience: "Districts",
-    title: PRODUCT_NAME,
-    body: "Turn assessment evidence into instructional groups teachers can use this week.",
-    href: "/aligned",
-  },
-  {
-    audience: "Districts",
-    title: "English Language Development overlays",
-    body: "ELD overlays for any text, custom-made upon request for your district’s HQIM.",
-    href: "/districts",
-  },
-  {
-    audience: "Districts",
-    title: "HallPass",
-    body: "Student movement management built to sit beside the systems you already run.",
-    href: "/for-districts/hallpass",
-  },
-  {
-    audience: "Educators",
-    title: "Harness AI without the burnout",
-    body: "How to use AI to save time and keep professional judgment in the teacher’s hands.",
-    href: "/educators",
-  },
-];
+function LaunchForm({ source, buttonText }: { source: string; buttonText: string }) {
+  return (
+    <NewsletterForm
+      source={source}
+      buttonText={buttonText}
+      sendFreebie={false}
+      tag="launch"
+      formClassName="footer-form footer-form--light"
+      inputClassName=""
+      buttonClassName="btn btn-terra"
+      trackLocation={source}
+    />
+  );
+}
 
 export default async function Home() {
   let latestPosts: BlogPostCard[] = [];
@@ -73,81 +68,146 @@ export default async function Home() {
   return (
     <>
       <section className="home-hero" aria-labelledby="home-hero-title">
-        <div className="container home-hero-copy">
-          <p className="home-eyebrow">Teacher-facing grouping for grades 3–8 ELA</p>
-          <h1 id="home-hero-title">
-            See where every student stands,{" "}
-            <em>standard by standard.</em>
-          </h1>
-          <p className="lead">{copy.home.heroLead}</p>
-          <div className="btn-row">
-            <Link href="/contact" className="btn btn-terra btn-lg" data-track="cta_conversation">
-              Request a conversation
-            </Link>
-            <Link href="/aligned" className="btn btn-outline btn-lg" data-track="pilot_cta_click" data-track-location="hero" data-track-category="aligned">
-              See {PRODUCT_NAME}
-            </Link>
+        <div className="container home-hero-split">
+          <div className="home-hero-copy">
+            <p className="home-eyebrow">{copy.home.eyebrow}</p>
+            <h1 id="home-hero-title">{copy.home.heroTitle}</h1>
+            <p className="lead">{copy.home.heroLead}</p>
+            <div className="btn-row">
+              <Link href="/shop" className="btn btn-terra btn-lg" data-track="cta_shop">
+                See what&apos;s new
+              </Link>
+              <Link href="/whats-next" className="home-link-arrow">
+                Explore what&apos;s next
+              </Link>
+            </div>
           </div>
-        </div>
-        <div className="container home-hero-panel">
-          <AlignedSamplePanel />
+          <div className="home-hero-visual">
+            <Image
+              src="/images/teachers-hero.png"
+              alt="The Rooted Learner tree-ring mark"
+              width={720}
+              height={900}
+              priority
+            />
+          </div>
         </div>
       </section>
 
-      <section className="home-gaps" aria-labelledby="home-gaps-title">
-        <div className="container">
-          <div className="home-gaps-card">
-            <div className="home-gaps-head">
-              <p className="home-eyebrow">Proof of concept · {PRODUCT_NAME}</p>
-              <h2 id="home-gaps-title">See the gaps your current reports hide.</h2>
+      {shopIsOpen ? (
+        <section className="section" aria-labelledby="new-this-week-title">
+          <div className="container">
+            <h2 id="new-this-week-title">New this week</h2>
+            <div className="mt-4">
+              <ShopProductGrid limit={4} />
             </div>
-            <div className="home-gaps-grid">
-              {[
-                { code: "RL.5.1", value: "82%", label: "Quote accurately from a text", tone: "ok" },
-                { code: "RL.5.2", value: "64%", label: "Determine a theme", tone: "mid" },
-                { code: "RI.5.3", value: "51%", label: "Explain relationships between ideas", tone: "mid" },
-                { code: "RI.5.8", value: "38%", label: "Reasons and evidence", tone: "low" },
-              ].map((item) => (
-                <article key={item.code} className={`home-gap-tile home-gap-tile--${item.tone}`}>
-                  <p className="home-gap-code">{item.code}</p>
-                  <p className="home-gap-value">{item.value}</p>
-                  <p className="home-gap-label">{item.label}</p>
+          </div>
+        </section>
+      ) : (
+        <section className="section home-launch" id="notify" aria-labelledby="launch-title">
+          <div className="container container--narrow">
+            <h2 id="launch-title">{copy.home.launchTitle}</h2>
+            <p className="lead mt-3">{copy.home.launchBody}</p>
+            <div className="mt-4">
+              <LaunchForm source="home-launch" buttonText="Get notified" />
+            </div>
+            <p className="muted mt-3">{copy.forms.studentNotice}</p>
+          </div>
+        </section>
+      )}
+
+      <section className="section" aria-labelledby="home-problem-title">
+        <div className="container container--narrow">
+          <h2 id="home-problem-title" className="sr-only">
+            The work on your plate
+          </h2>
+          <p className="lead">{copy.home.pain}</p>
+          <p className="mt-3">{copy.home.pivot}</p>
+        </div>
+      </section>
+
+      <section className="section section--beige" aria-labelledby="framework-title">
+        <div className="container">
+          <h2 id="framework-title">{copy.home.frameworkTitle}</h2>
+          <div className="home-framework-grid mt-4">
+            {copy.framework.map((item) => (
+              <article key={item.title} className="card home-framework-card">
+                <h3>{item.title}</h3>
+                <p>{item.line}</p>
+              </article>
+            ))}
+          </div>
+          <p className="mt-4">
+            <Link href="/blog/the-rooted-learning-framework" className="home-link-arrow">
+              {copy.home.frameworkLink}
+            </Link>
+          </p>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="collection-title">
+        <div className="container">
+          <h2 id="collection-title">The collection</h2>
+          {shopIsOpen ? (
+            <div className="mt-4">
+              <ShopProductGrid />
+            </div>
+          ) : (
+            <div className="home-series-grid mt-4">
+              {seriesTiles.map((series) => (
+                <article key={series.name} className={`home-series home-series--${series.tone}`}>
+                  <p className="chip-tag">Coming Jan 10</p>
+                  <h3>{series.name}</h3>
+                  <p>{series.line}</p>
                 </article>
               ))}
             </div>
-            <p className="home-gaps-note">
-              RI.5.8 is below 50% across all three classes. Suggested next step: reteach with evidence sentence frames.
-              <span>Sample data</span>
-            </p>
+          )}
+        </div>
+      </section>
+
+      <section className="section section--beige" aria-labelledby="michelle-title">
+        <div className="container home-michelle">
+          {headshotExists ? (
+            <Image
+              src="/headshot.jpg"
+              alt="Michelle Pokodner, founder of The Rooted Learner"
+              width={440}
+              height={550}
+            />
+          ) : null}
+          <div>
+            <h2 id="michelle-title">{copy.home.michelleTitle}</h2>
+            <ul className="home-michelle-lines">
+              {copy.home.michelleLines.map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+            </ul>
+            <Link href="/about" className="home-link-arrow">
+              About Michelle
+            </Link>
           </div>
         </div>
       </section>
 
-      <section className="home-offerings" aria-labelledby="home-offerings-title">
-        <div className="container">
-          <h2 id="home-offerings-title" className="sr-only">
-            What we offer districts and educators
-          </h2>
-          <div className="home-offerings-grid">
-            {offerings.map((item) => (
-              <Link key={item.title} href={item.href} className="home-offering">
-                <span>{item.audience}</span>
-                <h3>{item.title}</h3>
-                <p>{item.body}</p>
-              </Link>
-            ))}
-          </div>
+      <section className="section" aria-labelledby="whats-next-preview-title">
+        <div className="container container--narrow">
+          <h2 id="whats-next-preview-title">{copy.home.nextTitle}</h2>
+          <p className="mt-3">{copy.home.nextBody}</p>
+          <p className="mt-4">
+            <Link href="/whats-next" className="home-link-arrow">
+              See what&apos;s next
+            </Link>
+          </p>
         </div>
       </section>
-
-      <BentoNewsletter />
 
       {latestPosts.length > 0 && (
-        <section className="home-blog section">
+        <section className="home-blog section" aria-labelledby="home-blog-title">
           <div className="container">
             <div className="home-blog-header">
               <span className="home-eyebrow">From the field</span>
-              <h2>Latest from the blog</h2>
+              <h2 id="home-blog-title">From the blog</h2>
             </div>
             <div className="home-blog-grid">
               {latestPosts.map((post) => (
@@ -167,18 +227,15 @@ export default async function Home() {
         </section>
       )}
 
-      <section className="home-founder" aria-labelledby="home-founder-title">
-        <div className="container home-founder-inner">
-          <div>
-            <h2 id="home-founder-title">Built by an educator who also writes the code.</h2>
-            <p>Michelle Pokodner · 1–8 educator · curricular solutions architect</p>
+      <section className="section home-final" aria-labelledby="final-signup-title">
+        <div className="container container--narrow">
+          <h2 id="final-signup-title">{copy.home.finalTitle}</h2>
+          <div className="mt-4">
+            <LaunchForm source="home-final" buttonText="Get notified" />
           </div>
-          <Link href="/contact" className="btn btn-lg home-founder-cta" data-track="cta_founder">
-            Request a conversation
-          </Link>
+          <p className="muted mt-3">{copy.forms.studentNotice}</p>
         </div>
       </section>
-      <div className="home-founder-buffer" aria-hidden="true" />
     </>
   );
 }

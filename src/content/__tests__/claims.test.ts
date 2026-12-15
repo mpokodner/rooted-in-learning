@@ -8,6 +8,7 @@ const FILES = [
   "src/content/site-copy.ts",
   "src/app/(main)/page.tsx",
   "src/app/(main)/aligned/page.tsx",
+  "src/app/(main)/whats-next/page.tsx",
   "src/app/(main)/districts/page.tsx",
   "src/app/(main)/educators/page.tsx",
   "src/app/(main)/blog/page.tsx",

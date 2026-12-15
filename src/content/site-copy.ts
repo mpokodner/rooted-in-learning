@@ -7,16 +7,42 @@ import { COMPANY_NAME, PRODUCT_NAME } from "@/config/site";
 
 export const copy = {
   home: {
-    heroTitle: "See where every student stands, standard by standard.",
+    eyebrow: "Grades 3–8 ELA and math",
+    heroTitle: "Everything you're asked to teach, woven into one plan.",
     heroLead:
-      "A standards-aligned grouping companion for grades 3–8 ELA. Built with teachers, for the classroom they already have.",
-    problemTitle: "A composite score is not a grouping plan.",
-    problemBody:
-      "When every student in a band gets the same passage, small groups stay too large and instruction stays too general. Teachers already know this. The missing piece is a way to see the next instructional move without extra meetings.",
-    howTitle: "See the standard. Form the group. Teach the next step.",
-    closeTitle: "Request a conversation",
-    closeBody: `If you lead assessment, ELA, or multilingual learning, we will walk through how ${PRODUCT_NAME} would sit beside the tools you already use.`,
+      "Your data decides what's next. Built to work alongside the curriculum you already have.",
+    launchTitle: "Rooted Foundations launches January 10, 2027.",
+    launchBody: "Join the list for launch-day pricing and a free sample passage set.",
+    pain: "You're asked to add science of reading, SEL, ML supports and AI, on top of your curriculum, with no extra time.",
+    pivot: "Rooted Foundations weaves it in, so you don't have to.",
+    frameworkTitle: "How we design.",
+    frameworkLink: "Read the framework",
+    michelleTitle: "Meet Michelle",
+    michelleLines: [
+      "12+ years in classrooms",
+      "Curriculum specialist",
+      "ELD and science of reading background",
+    ],
+    nextTitle: "We're also building AlignED, a pilot that turns student answers into next steps.",
+    nextBody:
+      "ScholarGen custom passages come first. AlignED is the pilot that uses those answers to choose what to teach next.",
+    finalTitle: "Be first in line on January 10.",
   },
+  whatsNext: {
+    eyebrow: "What's Next",
+    title: "ScholarGen",
+    lead: "High-interest custom passage packages are coming soon. A subscription will give educators access to ScholarGen before the AlignED pilot automates grouping.",
+    group: "AlignED will automatically group students from the passages ScholarGen creates.",
+    credits: "Michelle Pokodner and Chris Carlozzi",
+    alignedTitle: "The AlignED pilot",
+  },
+  framework: [
+    { title: "Design Learning", line: "Tasks AI can't finish for a student." },
+    { title: "Teach AI Literacy", line: "Students supervise AI, they don't defer to it." },
+    { title: "Facilitate Thinking", line: "Coaching judgment, not delivering information." },
+    { title: "Build Human Skills", line: "Empathy, curiosity, resilience as explicit goals." },
+    { title: "Measure Learning", line: "From \u201cwhat answer did you get?\u201d to \u201chow did you think?\u201d" },
+  ],
   aligned: {
     title: `${PRODUCT_NAME}`,
     lead: "Turn assessment evidence into instructional groups teachers can use this week.",
@@ -35,12 +61,10 @@ export const copy = {
   },
   educators: {
     title: "For educators",
-    lead: "Start with the Claude AI and Cowork guide, or the classroom resources already in the Teachers Pay Teachers shop. Instructional videos and paid products are on the way.",
+    lead: "Start with the Claude AI and Cowork guide. Instructional videos and paid products are on the way.",
     guideTitle: "Claude AI and Cowork",
     guideBody:
       "For classroom teachers planning with Claude. Prompt templates and classroom workflows. It is free, and it arrives by email.",
-    tptTitle: "Teachers Pay Teachers",
-    tpt: "Classroom resources you can use this week, from a teacher who is still in the work.",
     comingSoonTitle: "Coming soon",
     comingSoonBody: "Instructional videos and paid products are in progress. The teacher toolkit below is ready now.",
   },
@@ -67,6 +91,13 @@ export const copy = {
     },
   },
   footer: {
-    blurb: `${COMPANY_NAME} builds teacher-facing tools and resources so grouping decisions can match the standard in front of the child.`,
+    blurb: "Rooted in how kids learn. Ready for the world they're growing into.",
+  },
+  shop: {
+    collection: "Rooted Foundations",
+    launchHeading: "Launching January 10, 2027",
+    homeHeading: "Coming January 10",
+    launchBody:
+      "Grades 3–8 ELA and math resources that work alongside the curriculum you already have. Join the list to get launch-day pricing and a free sample.",
   },
 } as const;

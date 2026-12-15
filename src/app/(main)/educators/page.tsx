@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { copy } from "@/content/site-copy";
-import { links } from "@/config/site";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import NewsletterForm from "@/components/NewsletterForm";
@@ -69,23 +68,6 @@ export default async function EducatorsPage() {
                 trackLocation="educators_guide"
               />
               <p className="muted mt-3">{copy.forms.studentNotice}</p>
-            </article>
-
-            <article className="card reveal" id="tpt">
-              <span className="eyebrow">Shop</span>
-              <h2 className="h-lg mt-3">{copy.educators.tptTitle}</h2>
-              <p className="lead mt-3">{copy.educators.tpt}</p>
-              <a
-                href={links.tpt}
-                className="btn btn-outline btn-lg mt-4"
-                target="_blank"
-                rel="noopener noreferrer"
-                data-track="tpt_outbound_click"
-                data-track-location="educators"
-                data-track-category="tpt"
-              >
-                Browse Free + Paid Resources on TpT
-              </a>
             </article>
           </div>
         </div>

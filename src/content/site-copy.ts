@@ -38,7 +38,7 @@ export const copy = {
   },
   framework: [
     { title: "Design Learning", line: "Tasks AI can't finish for a student." },
-    { title: "Teach AI Literacy", line: "Students supervise AI, they don't defer to it." },
+    { title: "Teach AI Literacy", line: "Educators learn to use AI for teaching, so the tool serves the lesson." },
     { title: "Facilitate Thinking", line: "Coaching judgment, not delivering information." },
     { title: "Build Human Skills", line: "Empathy, curiosity, resilience as explicit goals." },
     { title: "Measure Learning", line: "From \u201cwhat answer did you get?\u201d to \u201chow did you think?\u201d" },

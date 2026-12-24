@@ -6,6 +6,10 @@
  * NEXT_PUBLIC_COMMERCE_ENABLED flag is also "true". Both must hold, so a
  * mistaken flag flip before launch still can't take a payment.
  *
+ * The public shop page has its own switch, NEXT_PUBLIC_SHOP_OPEN (see
+ * flags.shopOpen in src/config/site.ts), which controls whether the catalog
+ * or the launch list shows.
+ *
  * Stripe webhook + download-token APIs stay in place either way.
  */
 

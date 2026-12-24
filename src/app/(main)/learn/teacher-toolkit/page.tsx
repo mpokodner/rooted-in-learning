@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   title: 'Teacher Toolkit | The Rooted Learner',
   description:
     'Free, classroom-ready downloads — templates, frameworks, and the Claude AI guide for educators. Built from inside the classroom.',
-  alternates: { canonical: '/learn/teacher-toolkit' },
+  alternates: { canonical: '/educators' },
   openGraph: {
     title: 'Teacher Toolkit | The Rooted Learner',
     description:

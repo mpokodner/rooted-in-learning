@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { flags, nav } from "@/config/site";
+import { nav } from "@/config/site";
 import HeaderCart from "@/components/shop/HeaderCart";
 
 const MenuIcon = () => (
@@ -27,9 +27,12 @@ export default function SiteHeader() {
 
   const closeMobile = useCallback(() => setMobileOpen(false), []);
 
-  const items = flags.hallpassPublic
-    ? [...nav.primary, { href: "/for-districts/hallpass", label: "HallPass" }]
-    : nav.primary;
+  const items = nav.primary;
+
+  const isCurrent = (href: string) =>
+    href === "/"
+      ? pathname === "/"
+      : pathname === href || pathname.startsWith(`${href}/`);
 
   useEffect(() => {
     try {
@@ -95,7 +98,7 @@ export default function SiteHeader() {
               <div key={item.href} className="nav-item">
                 <Link
                   href={item.href}
-                  className={`nav-link${pathname === item.href || pathname.startsWith(`${item.href}/`) ? " active" : ""}`}
+                  className={`nav-link${isCurrent(item.href) ? " active" : ""}`}
                 >
                   {item.label}
                 </Link>
@@ -105,11 +108,6 @@ export default function SiteHeader() {
 
           <div className="header-actions">
             <HeaderCart />
-            <span className="header-cta">
-              <Link href={nav.cta.href} className="btn btn-terra" data-track="starter_cta_click" data-track-location="header">
-                {nav.cta.label}
-              </Link>
-            </span>
             <button
               type="button"
               className="mobile-toggle"
@@ -156,12 +154,6 @@ export default function SiteHeader() {
               {item.label}
             </Link>
           ))}
-          <Link href="/cart" onClick={closeMobile}>
-            Cart
-          </Link>
-          <Link href={nav.cta.href} onClick={closeMobile}>
-            {nav.cta.label}
-          </Link>
         </nav>
       </div>
       ) : null}

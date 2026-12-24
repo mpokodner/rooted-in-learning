@@ -18,7 +18,7 @@ export default function PilotPage() {
       <BreadcrumbJsonLd
         items={[
           { name: "Home", path: "/" },
-          { name: PRODUCT_NAME, path: "/aligned" },
+          { name: "What's Next", path: "/whats-next" },
           { name: "Pilot interest", path: "/aligned/pilot" },
         ]}
       />
@@ -27,7 +27,7 @@ export default function PilotPage() {
           <Breadcrumbs
             items={[
               { href: "/", label: "Home" },
-              { href: "/aligned", label: PRODUCT_NAME },
+              { href: "/whats-next", label: "What's Next" },
               { label: "Pilot interest" },
             ]}
           />
@@ -42,7 +42,7 @@ export default function PilotPage() {
             <PilotForm />
           </div>
           <p className="mt-4">
-            <Link href="/aligned">Back to {PRODUCT_NAME}</Link>
+            <Link href="/whats-next">Back to What&apos;s Next</Link>
           </p>
         </div>
       </section>

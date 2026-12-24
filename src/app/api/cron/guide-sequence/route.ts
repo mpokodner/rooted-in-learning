@@ -114,7 +114,7 @@ export async function GET(request: Request) {
 type Supabase = ReturnType<typeof createServerSupabaseClient>;
 
 /**
- * Root & Rise starter sequence. Steps run from the last to the first so a
+ * Rooted Rhythms starter sequence. Steps run from the last to the first so a
  * subscriber moves at most one step per daily run.
  */
 async function runStarterSequence(supabase: Supabase, now: number) {

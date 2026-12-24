@@ -1,14 +1,21 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import "../home.css";
 import { copy } from "@/content/site-copy";
 import { PRODUCT_NAME } from "@/config/site";
+import AlignedSamplePanel from "@/components/aligned/AlignedSamplePanel";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
-import FakeDataPanels from "@/components/aligned/FakeDataPanels";
-import RegroupDiagram from "@/components/aligned/RegroupDiagram";
+
+const gaps = [
+  { code: "RL.5.1", value: "82%", label: "Quote accurately from a text", tone: "ok" },
+  { code: "RL.5.2", value: "64%", label: "Determine a theme", tone: "mid" },
+  { code: "RI.5.3", value: "51%", label: "Explain relationships between ideas", tone: "mid" },
+  { code: "RI.5.8", value: "38%", label: "Reasons and evidence", tone: "low" },
+];
 
 export const metadata: Metadata = {
-  title: PRODUCT_NAME,
+  title: `${PRODUCT_NAME} — grouping from what students can do`,
   description: copy.aligned.lead,
   alternates: { canonical: "/aligned" },
 };
@@ -22,63 +29,49 @@ export default function AlignedPage() {
           { name: PRODUCT_NAME, path: "/aligned" },
         ]}
       />
-      <section className="section hero" aria-labelledby="aligned-title">
+      <section className="home-hero" aria-labelledby="aligned-title">
         <div className="container">
           <Breadcrumbs items={[{ href: "/", label: "Home" }, { label: PRODUCT_NAME }]} />
-          <p className="chip mt-3" role="note">
-            {copy.aligned.notice}
-          </p>
-          <div className="section-head reveal mt-3" style={{ maxWidth: "60ch" }}>
-            <span className="eyebrow">{PRODUCT_NAME}</span>
-            <h1 id="aligned-title" className="display mt-3">
-              {PRODUCT_NAME}
+          <div className="home-hero-copy">
+            <p className="home-eyebrow">Teacher-facing grouping for grades 3–8 ELA</p>
+            <h1 id="aligned-title">
+              See where every student stands, <em>standard by standard.</em>
             </h1>
-            <p className="lead mt-3">{copy.aligned.lead}</p>
-            <div className="btn-row mt-4">
-              <Link href="/aligned/pilot" className="btn btn-terra btn-lg" data-track="pilot_cta_click" data-track-location="aligned_page" data-track-category="aligned">
+            <p className="lead">{copy.aligned.lead}</p>
+            <p className="mt-3">{copy.aligned.whatBody}</p>
+            <p className="mt-3">{copy.aligned.notBody}</p>
+            <div className="btn-row">
+              <Link href="/aligned/pilot" className="btn btn-terra btn-lg">
                 Join the pilot interest list
               </Link>
-              <Link href="/contact" className="btn btn-outline btn-lg" data-track="cta_aligned_page">
-                Request a conversation
-              </Link>
-              <Link href="/districts" className="btn btn-outline btn-lg">
-                For schools and districts
-              </Link>
             </div>
           </div>
         </div>
-      </section>
-
-      <section className="section section--beige" aria-labelledby="aligned-what">
-        <div className="container">
-          <div className="hero-grid">
-            <div className="reveal">
-              <span className="eyebrow">What it is</span>
-              <h2 id="aligned-what" className="h-lg mt-3">
-                {copy.aligned.whatTitle}
-              </h2>
-              <p className="mt-3" style={{ maxWidth: "54ch", color: "var(--text-muted)" }}>
-                {copy.aligned.whatBody}
-              </p>
-            </div>
-            <div className="card reveal">
-              <FakeDataPanels />
-            </div>
-          </div>
+        <div className="container home-hero-panel">
+          <AlignedSamplePanel />
         </div>
       </section>
 
-      <section className="section" aria-labelledby="aligned-not">
+      <section className="home-gaps" aria-labelledby="aligned-gaps-title">
         <div className="container">
-          <div className="section-head reveal">
-            <span className="eyebrow">Boundaries</span>
-            <h2 id="aligned-not" className="h-lg mt-3">
-              {copy.aligned.notTitle}
-            </h2>
-            <p className="lead mt-3">{copy.aligned.notBody}</p>
-          </div>
-          <div className="mt-4 reveal">
-            <RegroupDiagram />
+          <div className="home-gaps-card">
+            <div className="home-gaps-head">
+              <p className="home-eyebrow">Proof of concept · {PRODUCT_NAME}</p>
+              <h2 id="aligned-gaps-title">See the gaps your current reports hide.</h2>
+            </div>
+            <div className="home-gaps-grid">
+              {gaps.map((item) => (
+                <article key={item.code} className={`home-gap-tile home-gap-tile--${item.tone}`}>
+                  <p className="home-gap-code">{item.code}</p>
+                  <p className="home-gap-value">{item.value}</p>
+                  <p className="home-gap-label">{item.label}</p>
+                </article>
+              ))}
+            </div>
+            <p className="home-gaps-note">
+              RI.5.8 is below 50% across all three classes. Suggested next step: reteach with evidence sentence frames.
+              <span>Sample data</span>
+            </p>
           </div>
         </div>
       </section>

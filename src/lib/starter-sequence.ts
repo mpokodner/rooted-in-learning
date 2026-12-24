@@ -3,9 +3,9 @@ import { getUnsubscribeUrl } from "@/lib/unsubscribe";
 import { isShopOpen, SHOP_OPENS_LABEL } from "@/lib/commerce";
 
 /**
- * Root & Rise starter sequence (lead nurturing → shop).
+ * Rooted Rhythms starter sequence (lead nurturing → shop).
  *
- * Subscribers who sign up with leadMagnet "root-rise-starter" get a source
+ * Subscribers who sign up with leadMagnet "rooted-rhythms-starter" get a source
  * that starts with STARTER_SOURCE_PREFIX. guide_sequence_step tracks them:
  *   0  signed up, starter file not ready yet (holding note sent)
  *   1  starter welcome sent (download link)
@@ -19,7 +19,7 @@ import { isShopOpen, SHOP_OPENS_LABEL } from "@/lib/commerce";
  */
 
 export const STARTER_SOURCE_PREFIX = "starter-";
-export const STARTER_LEAD_MAGNET = "root-rise-starter";
+export const STARTER_LEAD_MAGNET = "rooted-rhythms-starter";
 
 export const STARTER_STEPS = [
   { from: 1, to: 2, minDays: 3 },
@@ -48,7 +48,7 @@ function shell(email: string, body: string): string {
       <p style="margin-top: 24px;">Michelle<br/><span style="color:#6b6b6b;">The Rooted Learner</span></p>
       <hr style="border: none; border-top: 1px solid #e8ded0; margin: 24px 0;" />
       <p style="font-size: 12px; color: #6b6b6b;">
-        You're getting this because you asked for the free Root &amp; Rise starter at therootedlearner.com.
+        You're getting this because you asked for the free Rooted Rhythms starter at therootedlearner.com.
         <a href="${unsubscribe}" style="color: #5C6B4A;">Unsubscribe</a>
       </p>
     </div>
@@ -71,12 +71,12 @@ async function send(email: string, subject: string, html: string, label: string)
 export async function sendStarterHolding(email: string): Promise<void> {
   await send(
     email,
-    "You're on the list for the Root & Rise starter",
+    "You're on the list for the Rooted Rhythms starter",
     shell(
       email,
       `
         <h1 style="color: #1a1a1a; font-size: 22px;">Thanks. It's coming.</h1>
-        <p>I'm finishing the last pieces of the Root &amp; Rise starter now: ten openings and closings that slot into any lesson.</p>
+        <p>I'm finishing the last pieces of the Rooted Rhythms starter now: ten openings and closings that slot into any lesson.</p>
         <p>It will land in this inbox by ${SHOP_OPENS_LABEL}. You don't need to do anything else.</p>
       `,
     ),
@@ -87,11 +87,11 @@ export async function sendStarterHolding(email: string): Promise<void> {
 export async function sendStarterWelcome(email: string, downloadUrl: string): Promise<void> {
   await send(
     email,
-    "Your Root & Rise starter is here",
+    "Your Rooted Rhythms starter is here",
     shell(
       email,
       `
-        <h1 style="color: #1a1a1a; font-size: 22px;">Your Root &amp; Rise starter</h1>
+        <h1 style="color: #1a1a1a; font-size: 22px;">Your Rooted Rhythms starter</h1>
         <p>Here are ten openings and closings for grades 3–8. Each takes five minutes or less, and none of them asks a student to share more than they choose to.</p>
         ${button(downloadUrl, "Download the starter")}
         <p>Pick one opening for Monday. Don't plan around it; just use it before the lesson you already have. In a few days I'll send a short note on what to watch for.</p>
@@ -145,12 +145,12 @@ export async function sendStarterShopNote(email: string): Promise<void> {
       email,
       `
         <h1 style="color: #1a1a1a; font-size: 22px;">Everything you're asked to teach, in one plan</h1>
-        <p>Root &amp; Rise is one of four series in Rooted Foundations, a set of grades 3–8 ELA and math lessons built to sit beside the curriculum your school already chose:</p>
+        <p>Rooted Rhythms is one of four series in Rooted Foundations, a set of grades 3–8 ELA and math lessons built to sit beside the curriculum your school already chose:</p>
         <ul>
-          <li><strong>Word Roots Lab</strong>: how words are built, and why that's how strong readers read.</li>
-          <li><strong>Data Roots</strong>: the math underneath AI, inside the standards you already teach.</li>
-          <li><strong>Root &amp; Rise</strong>: predictable, safe starts and finishes.</li>
-          <li><strong>Rooted Readers</strong>: book guides that build readers, not worksheets.</li>
+          <li><strong>Word Roots Lab</strong>: morphology routines that sit alongside your core ELA.</li>
+          <li><strong>Data Roots</strong>: math and data routines that sit alongside your core curriculum.</li>
+          <li><strong>Rooted Rhythms</strong>: short SEL openings and closings for the day.</li>
+          <li><strong>Rooted Readers</strong>: high-interest reading that keeps the grade-level text in reach.</li>
         </ul>
         <p>Each lesson names the standard, adds 10 to 20 minutes, and ends with a next step from your students' answers.</p>
         ${button(shopUrl, open ? "Visit the shop" : "See what's coming")}

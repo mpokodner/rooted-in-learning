@@ -3,11 +3,11 @@
 import Link from "next/link";
 import { useCart } from "@/hooks/useCart";
 import type { Product } from "@/types";
-import type { ShopProduct } from "@/lib/shop";
+import type { CartProduct } from "@/lib/shop";
 import { track } from "@/lib/analytics";
 
 type Props = {
-  product: ShopProduct;
+  product: CartProduct;
   shopOpen: boolean;
   opensLabel: string;
 };
@@ -39,8 +39,9 @@ export default function AddToCartButton({ product, shopOpen, opensLabel }: Props
       disabled={loading}
       onClick={async () => {
         try {
+          // The cart only reads id, name, price and gradeLabel.
           await addItem(product as unknown as Product, 1);
-          track("add_to_cart", { location: "shop", content_category: product.series || product.category });
+          track("add_to_cart", { location: "shop", content_category: "shop" });
         } catch (error) {
           console.error("AddToCartButton.add", { productId: product.id, error });
         }

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useCart } from "@/hooks/useCart";
-import { formatCents, gradeLabel } from "@/lib/shop";
+import { formatPrice } from "@/lib/shop";
 import { track } from "@/lib/analytics";
 
 type Props = {
@@ -57,17 +57,12 @@ export default function CartView({ shopOpen, opensLabel }: Props) {
         <p className="muted mt-3 mx-auto" style={{ maxWidth: "44ch" }}>
           {shopOpen
             ? "Browse Rooted Foundations lessons for grades 3–8 ELA and math."
-            : `The shop opens ${opensLabel}. Get the free starter now and you'll hear the day it opens.`}
+            : `The shop opens ${opensLabel}. Join the launch list on the shop page and you'll hear the day it opens.`}
         </p>
         <div className="btn-row mt-4" style={{ justifyContent: "center" }}>
           <Link href="/shop" className="btn btn-primary">
             Browse the shop
           </Link>
-          {!shopOpen ? (
-            <Link href="/free" className="btn btn-outline">
-              Get the free starter
-            </Link>
-          ) : null}
         </div>
       </div>
     );
@@ -77,8 +72,8 @@ export default function CartView({ shopOpen, opensLabel }: Props) {
     <div className="cart-layout">
       <ul className="cart-list" aria-label="Items in your cart">
         {items.map((item) => {
-          const p = item.product;
-          const grades = p ? gradeLabel(p.grade_min, p.grade_max) : null;
+          const p = item.product as (typeof item.product & { gradeLabel?: string }) | undefined;
+          const grades = p?.gradeLabel ?? null;
           return (
             <li key={item.id} className="card cart-item">
               <div>
@@ -88,7 +83,7 @@ export default function CartView({ shopOpen, opensLabel }: Props) {
                 </p>
               </div>
               <div className="cart-item-side">
-                <span className="cart-item-price">{formatCents(p?.price ?? 0)}</span>
+                <span className="cart-item-price">{formatPrice(p?.price ?? 0)}</span>
                 <button
                   type="button"
                   className="cart-remove"
@@ -107,7 +102,7 @@ export default function CartView({ shopOpen, opensLabel }: Props) {
         <h2 className="h-md">Summary</h2>
         <div className="cart-row">
           <span>Subtotal</span>
-          <span>{formatCents(subtotal)}</span>
+          <span>{formatPrice(subtotal)}</span>
         </div>
         <p className="muted cart-fine">
           Secure payment by Stripe. Download links arrive by email right after you pay

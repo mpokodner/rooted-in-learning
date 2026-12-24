@@ -1,132 +1,212 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
-import type { CSSProperties } from "react";
-import AddToCartButton from "@/components/shop/AddToCartButton";
-import StarterSignup from "@/components/shop/StarterSignup";
-import { isShopOpen, SHOP_OPENS_LABEL } from "@/lib/commerce";
-import { formatCents, getShopProducts, gradeLabel, SERIES, seriesName } from "@/lib/shop";
+import { flags } from "@/config/site";
+import { copy } from "@/content/site-copy";
+import NewsletterForm from "@/components/NewsletterForm";
+import ShopProductGrid from "@/components/ShopProductGrid";
+import { shopProducts } from "@/lib/shop";
 
-export const revalidate = 300;
+const categories = [
+  { id: "all", label: "All" },
+  { id: "Lesson Plans", label: "Lesson Plans" },
+  { id: "Assessment Tools", label: "Assessment Tools" },
+  { id: "ELD Resources", label: "ELD Resources" },
+  { id: "Bundles", label: "Bundles" },
+];
 
-function accentFor(series: string | null): string {
-  return SERIES.find((s) => s.slug === series)?.accent ?? "var(--earth)";
+const sortOptions = [
+  { value: "featured", label: "Featured" },
+  { value: "price-asc", label: "Price: Low to High" },
+  { value: "price-desc", label: "Price: High to Low" },
+  { value: "name", label: "Name A–Z" },
+];
+
+function ShopLaunch() {
+  return (
+    <section className="section hero" id="launch-list" aria-labelledby="shop-heading">
+      <div className="container container--narrow">
+        <div className="section-head">
+          <span className="eyebrow">{copy.shop.collection}</span>
+          <h1 id="shop-heading" className="h-xl mt-3">
+            {copy.shop.launchHeading}
+          </h1>
+          <p className="lead mt-3">{copy.shop.launchBody}</p>
+          <div className="mt-4">
+            <NewsletterForm
+              source="shop-launch"
+              buttonText="Join the list"
+              sendFreebie={false}
+              tag="launch"
+              formClassName="footer-form footer-form--light"
+              inputClassName=""
+              buttonClassName="btn btn-terra"
+              trackLocation="shop_launch"
+            />
+          </div>
+          <p className="muted mt-3">{copy.forms.studentNotice}</p>
+          <div className="btn-row mt-4">
+            <Link href="/blog" className="btn btn-outline">
+              Read the blog
+            </Link>
+            <Link href="/whats-next" className="btn btn-outline">
+              Explore the AlignED pilot
+            </Link>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 }
 
-export default async function ShopPage() {
-  const shopOpen = isShopOpen();
-  const products = await getShopProducts();
+function ShopCatalog() {
+  const [activeCategory, setActiveCategory] = useState("all");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [sortBy, setSortBy] = useState("featured");
 
   return (
     <>
-      <section className="rf-hero" aria-labelledby="shop-heading">
+      <section
+        className="section--tight hero"
+        style={{ paddingTop: "clamp(2.5rem, 5vw, 4rem)" }}
+        aria-labelledby="shop-heading"
+      >
         <div className="container">
-          <span className="rf-eyebrow">Shop · Rooted Foundations</span>
-          <h1 id="shop-heading" className="mt-3">
-            Lessons that fit <em>beside</em> the curriculum you already teach.
-          </h1>
-          <p className="lead">
-            Grades 3–8 ELA and math. Each lesson names the standard and the unit it supports,
-            adds 10 to 20 minutes, and ends with a next step from your students&apos; answers.
-            Digital downloads, priced for a teacher&apos;s own budget.
-          </p>
-          {!shopOpen ? (
-            <p className="rf-launch-note" role="status">
-              The shop opens {SHOP_OPENS_LABEL}. Get the free starter now and you&apos;ll hear the day it opens.
+          <div className="section-head reveal" style={{ maxWidth: "60ch" }}>
+            <span className="eyebrow">Shop · classroom resources</span>
+            <h1 id="shop-heading" className="h-xl mt-3">
+              Put it to work this week.
+            </h1>
+            <p className="lead mt-3" style={{ maxWidth: "54ch" }}>
+              Field-tested digital resources, built from inside the classroom. We sell
+              while we build — so the tools that helped us help you too.
             </p>
-          ) : null}
-        </div>
-      </section>
-
-      {products.length > 0 ? (
-        <section className="section--tight" aria-labelledby="shop-products">
-          <div className="container">
-            <h2 id="shop-products" className="h-md">
-              {shopOpen ? "Ready this week" : `Coming ${SHOP_OPENS_LABEL}`}
-            </h2>
-            <ul className="shop-grid mt-4" role="list">
-              {products.map((p) => {
-                const grades = gradeLabel(p.grade_min, p.grade_max);
-                const series = seriesName(p.series);
-                return (
-                  <li
-                    key={p.id}
-                    className="shop-card"
-                    style={{ "--series-accent": accentFor(p.series) } as CSSProperties}
-                  >
-                    <span className="series-chip">{series ?? p.category}</span>
-                    <h3>{p.name}</h3>
-                    <p className="shop-card-meta">
-                      {[grades, p.ml_support ? "ML/ELD frames" : null, p.has_printable ? "Print + digital" : "Digital"]
-                        .filter(Boolean)
-                        .join(" · ")}
-                    </p>
-                    {p.description ? <p className="muted">{p.description}</p> : null}
-                    <p className="shop-companion">For use alongside your adopted curriculum.</p>
-                    <div className="shop-card-foot">
-                      <span className="shop-card-price">{formatCents(p.price)}</span>
-                      <AddToCartButton product={p} shopOpen={shopOpen} opensLabel={SHOP_OPENS_LABEL} />
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
           </div>
-        </section>
-      ) : null}
 
-      <section className="section section--beige" aria-labelledby="shop-series">
-        <div className="container">
-          <span className="rf-eyebrow">Four series, one plan</span>
-          <h2 id="shop-series" className="h-lg mt-3">
-            What&apos;s in Rooted Foundations
-          </h2>
-          <p className="lead mt-3" style={{ maxWidth: "60ch" }}>
-            Everything you&apos;re asked to teach, woven into one plan. Your data decides what&apos;s next.
-            Launch grades are 4–6, with grades 3, 7 and 8 to follow.
-          </p>
-          <div className="series-grid">
-            {SERIES.map((s) => (
-              <article
-                key={s.slug}
-                className="series-tile"
-                style={{ "--series-accent": s.accent } as CSSProperties}
+          <div
+            className="shop-filters mt-4 reveal"
+            role="tablist"
+            aria-label="Product categories"
+          >
+            {categories.map((cat) => (
+              <button
+                key={cat.id}
+                type="button"
+                className={`chip${activeCategory === cat.id ? " chip--active" : ""}`}
+                onClick={() => setActiveCategory(cat.id)}
+                aria-pressed={activeCategory === cat.id}
               >
-                <span className="series-chip">{s.subject}</span>
-                <h3>{s.name}</h3>
-                <p className="series-line">{s.line}</p>
-                <p>{s.body}</p>
-              </article>
+                {cat.label}
+              </button>
             ))}
           </div>
+
+          <div className="shop-toolbar reveal" aria-label="Shop filters and search">
+            <div className="shop-search">
+              <svg
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                strokeWidth={2}
+                aria-hidden="true"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"
+                />
+              </svg>
+              <input
+                type="text"
+                placeholder="Search resources..."
+                aria-label="Search resources"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+              />
+            </div>
+            <div className="shop-sort">
+              <select
+                value={sortBy}
+                onChange={(e) => setSortBy(e.target.value)}
+                aria-label="Sort products"
+              >
+                {sortOptions.map((opt) => (
+                  <option key={opt.value} value={opt.value}>
+                    {opt.label}
+                  </option>
+                ))}
+              </select>
+              <svg
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                strokeWidth={2}
+                aria-hidden="true"
+              >
+                <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section className="rf-band" aria-labelledby="shop-starter">
-        <div className="container rf-band-inner">
-          <div>
-            <h2 id="shop-starter">Start free with Root &amp; Rise</h2>
-            <p className="mt-3">
-              Ten trauma-informed openings and closings that slot into any lesson. Use one Monday
-              morning, and see how the rest of the collection works before you spend anything.
-            </p>
+      <section className="section--tight">
+        <div className="container">
+          {shopProducts.length > 0 ? (
+            <ShopProductGrid />
+          ) : (
+            <div className="card reveal text-center" style={{ padding: "clamp(2rem, 4vw, 3rem)" }}>
+              <h2 className="h-md mt-3">Resources are on the way</h2>
+              <p className="muted mt-3 mx-auto" style={{ maxWidth: "48ch" }}>
+                Grades 3–8 ELA and math resources that work alongside the curriculum you already have.
+              </p>
+            </div>
+          )}
+        </div>
+      </section>
+
+      <section className="section--beige section--tight">
+        <div className="container">
+          <div className="grid grid-3 text-center">
+            <div className="reveal">
+              <div className="stat-num">100+</div>
+              <div className="stat-label">Resources created</div>
+            </div>
+            <div className="reveal">
+              <div className="stat-num">30+</div>
+              <div className="stat-label">Years in education</div>
+            </div>
+            <div className="reveal">
+              <div className="stat-num">Instant</div>
+              <div className="stat-label">Digital download</div>
+            </div>
           </div>
-          <StarterSignup location="shop" tone="dark" />
         </div>
       </section>
 
       <section className="section">
         <div className="container container--narrow text-center">
-          <h2 className="h-md">Buying for a school?</h2>
-          <p className="muted mt-3 mx-auto" style={{ maxWidth: "50ch" }}>
-            School licenses, PD and bundles are set up with you directly, so they fit your
-            adopted curriculum and your purchasing process.
+          <span className="eyebrow eyebrow--center reveal">Keep growing</span>
+          <h2 className="h-lg mt-3 reveal">Want to go deeper?</h2>
+          <p className="lead mx-auto mt-3 reveal" style={{ maxWidth: "46ch" }}>
+            Free videos, a weekly newsletter, and the story behind everything we build.
           </p>
-          <div className="btn-row mt-4" style={{ justifyContent: "center" }}>
-            <Link href="/districts" className="btn btn-outline">
-              For schools
+          <div className="btn-row mt-4 reveal" style={{ justifyContent: "center" }}>
+            <Link href="/learn" className="btn btn-primary btn-lg">
+              Explore Free Resources
+            </Link>
+            <Link href="/about" className="btn btn-outline btn-lg">
+              Read Our Story
             </Link>
           </div>
         </div>
       </section>
     </>
   );
+}
+
+export default function ShopPage() {
+  if (!flags.shopOpen) return <ShopLaunch />;
+  return <ShopCatalog />;
 }

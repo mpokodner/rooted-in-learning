@@ -49,7 +49,7 @@ describe("starter signup", () => {
   it("holds new signups at step 0 until the starter file exists", async () => {
     vi.stubEnv("STARTER_DOWNLOAD_URL", "");
     const { POST } = await import("../route");
-    const res = await POST(req({ email: "T@school.org", source: "starter-home", leadMagnet: "root-rise-starter" }));
+    const res = await POST(req({ email: "T@school.org", source: "starter-home", leadMagnet: "rooted-rhythms-starter" }));
     expect(res.status).toBe(200);
     expect(inserts[0]).toMatchObject({ email: "t@school.org", source: "starter-home", guide_sequence_step: 0, freebie_sent: false });
     expect(sendEmail).toHaveBeenCalledTimes(1);
@@ -60,7 +60,7 @@ describe("starter signup", () => {
   it("sends the starter and moves to step 1 when the file URL is set", async () => {
     vi.stubEnv("STARTER_DOWNLOAD_URL", "https://example.com/starter.pdf");
     const { POST } = await import("../route");
-    await POST(req({ email: "t@school.org", source: "footer", leadMagnet: "root-rise-starter" }));
+    await POST(req({ email: "t@school.org", source: "footer", leadMagnet: "rooted-rhythms-starter" }));
     expect(inserts[0]).toMatchObject({ source: "starter-footer" });
     expect(sendEmail.mock.calls[0][0].html).toContain("https://example.com/starter.pdf");
     expect(updates[0]).toEqual({ freebie_sent: true, guide_sequence_step: 1 });
@@ -70,7 +70,7 @@ describe("starter signup", () => {
     vi.stubEnv("STARTER_DOWNLOAD_URL", "https://example.com/starter.pdf");
     existingRow = { id: "1", freebie_sent: true, source: "educators-guide" };
     const { POST } = await import("../route");
-    await POST(req({ email: "t@school.org", source: "starter-free-page", leadMagnet: "root-rise-starter" }));
+    await POST(req({ email: "t@school.org", source: "starter-free-page", leadMagnet: "rooted-rhythms-starter" }));
     expect(inserts).toEqual([]);
     expect(updates).toEqual([]);
     expect(sendEmail).toHaveBeenCalledTimes(1);

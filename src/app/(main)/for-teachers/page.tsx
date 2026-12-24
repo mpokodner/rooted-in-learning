@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     "educator professional learning",
     "AI for teachers",
   ],
-  alternates: { canonical: "/for-teachers" },
+  alternates: { canonical: "/educators" },
   openGraph: {
     title: "For Teachers — The Rooted Learner",
     description:

@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     "school consulting",
   ],
   alternates: {
-    canonical: "/work-with-me",
+    canonical: "/districts",
   },
   openGraph: {
     title: "Greenhouse Schools | The Rooted Learner",

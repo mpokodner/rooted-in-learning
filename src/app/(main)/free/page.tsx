@@ -3,7 +3,7 @@ import Link from "next/link";
 import StarterSignup from "@/components/shop/StarterSignup";
 
 export const metadata: Metadata = {
-  title: "Free Root & Rise starter: 10 trauma-informed openings and closings",
+  title: "Free Rooted Rhythms starter: 10 trauma-informed openings and closings",
   description:
     "Ten predictable, trauma-informed openings and closings for grades 3–8 that slot into any lesson. Free by email from The Rooted Learner.",
   alternates: { canonical: "/free" },
@@ -22,7 +22,7 @@ export default function FreeStarterPage() {
       <section className="rf-hero" aria-labelledby="free-heading">
         <div className="container rf-band-inner" style={{ alignItems: "start" }}>
           <div>
-            <span className="rf-eyebrow">Free · Root &amp; Rise starter</span>
+            <span className="rf-eyebrow">Free · Rooted Rhythms starter</span>
             <h1 id="free-heading" className="mt-3">
               A calmer start and a <em>clear</em> finish, in five minutes.
             </h1>

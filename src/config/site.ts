@@ -13,13 +13,10 @@ export const flags = {
   alignedRedirects: envFlag("NEXT_PUBLIC_ALIGNED_REDIRECTS"),
   hallpassPublic: envFlag("NEXT_PUBLIC_HALLPASS_PUBLIC"),
   iaRedirects: envFlag("NEXT_PUBLIC_IA_REDIRECTS"),
+  shopOpen: envFlag("NEXT_PUBLIC_SHOP_OPEN"),
 };
 
 export const links = {
-  tpt: envLink(
-    "NEXT_PUBLIC_TPT_URL",
-    "https://www.teacherspayteachers.com/store/the-rooted-learner-classroom",
-  ),
   youtube: envLink(
     "NEXT_PUBLIC_YOUTUBE_URL",
     "https://www.youtube.com/@TheRootedLearner",
@@ -33,21 +30,13 @@ export const links = {
   gscVerification: envLink("NEXT_PUBLIC_GSC_VERIFICATION"),
 };
 
-/** Header per PLAN.md §6. "Research" waits until that page exists. */
 export const nav = {
   primary: [
-    { href: "/#how-it-works", label: "How it works" },
+    { href: "/", label: "Home" },
     { href: "/shop", label: "Shop" },
-    { href: "/collective", label: "The Collective" },
-    { href: "/districts", label: "For schools" },
+    { href: "/whats-next", label: "What's Next" },
+    { href: "/blog", label: "Blog" },
+    { href: "/about", label: "About" },
   ],
-  cta: { href: "/free", label: "Get the free starter" },
+  cta: { href: "/contact", label: "Request a conversation" },
 };
-
-/** Footer per PLAN.md §6. */
-export const footerNav = [
-  { href: "/about", label: "About" },
-  { href: "/blog", label: "Blog" },
-  { href: "/educators", label: "Free teacher toolkit" },
-  { href: "/contact", label: "Contact" },
-];

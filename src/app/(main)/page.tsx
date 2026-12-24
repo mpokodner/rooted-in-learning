@@ -1,20 +1,24 @@
+import fs from "fs";
+import path from "path";
+import Image from "next/image";
 import Link from "next/link";
-import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import "./home.css";
 import { client } from "@/sanity/lib/client";
 import { blogPostsQuery } from "@/sanity/lib/queries";
 import type { BlogPostCard } from "@/sanity/lib/types";
 import BlogCard from "@/components/blog/BlogCard";
-import StarterSignup from "@/components/shop/StarterSignup";
+import NewsletterForm from "@/components/NewsletterForm";
+import ShopProductGrid from "@/components/ShopProductGrid";
 import { copy } from "@/content/site-copy";
-import { SERIES } from "@/lib/shop";
-import { isShopOpen, SHOP_OPENS_LABEL } from "@/lib/commerce";
+import { flags } from "@/config/site";
+import { seriesTiles, shopProducts } from "@/lib/shop";
 
-const TITLE = "Rooted Foundations — grades 3–8 lessons that work alongside your curriculum";
+const headshotExists = fs.existsSync(path.join(process.cwd(), "public", "headshot.jpg"));
+const shopIsOpen = flags.shopOpen && shopProducts.length > 0;
 
 export const metadata: Metadata = {
-  title: { absolute: TITLE },
+  title: copy.home.heroTitle,
   description: copy.home.heroLead,
   alternates: { canonical: "/" },
   openGraph: {
@@ -22,7 +26,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "/",
     siteName: "The Rooted Learner",
-    title: TITLE,
+    title: copy.home.heroTitle,
     description: copy.home.heroLead,
     images: [
       {
@@ -37,24 +41,20 @@ export const metadata: Metadata = {
 
 export const revalidate = 60;
 
-const steps = [
-  {
-    title: "Start from your unit",
-    body: "Every lesson names the Common Core standard and the kind of unit it supports, so you know where it fits before you open it.",
-  },
-  {
-    title: "Add one layer, not a new lesson",
-    body: "Ten to twenty minutes, or one weekly lesson. Morphology, data, SEL and language supports, woven into what you already teach.",
-  },
-  {
-    title: "Reach every learner at grade level",
-    body: "Three tiers and sentence frames for multilingual learners. Same text, same target, a different way in.",
-  },
-  {
-    title: "Let their answers decide what's next",
-    body: "Each lesson ends with a next-steps guide built from the mistakes students actually make.",
-  },
-];
+function LaunchForm({ source, buttonText }: { source: string; buttonText: string }) {
+  return (
+    <NewsletterForm
+      source={source}
+      buttonText={buttonText}
+      sendFreebie={false}
+      tag="launch"
+      formClassName="footer-form footer-form--light"
+      inputClassName=""
+      buttonClassName="btn btn-terra"
+      trackLocation={source}
+    />
+  );
+}
 
 export default async function Home() {
   let latestPosts: BlogPostCard[] = [];
@@ -64,130 +64,150 @@ export default async function Home() {
   } catch (error) {
     console.error("Home", { error });
   }
-  const shopOpen = isShopOpen();
 
   return (
     <>
-      <section className="rf-hero" aria-labelledby="home-hero-title">
-        <div className="container">
-          <span className="rf-eyebrow">Rooted Foundations · grades 3–8 ELA and math</span>
-          <h1 id="home-hero-title" className="mt-3">
-            Everything you&apos;re asked to teach, <em>woven into one plan.</em>
-          </h1>
-          <p className="lead">{copy.home.heroLead}</p>
-          <div className="btn-row">
-            <Link href="/free" className="btn btn-terra btn-lg" data-track="starter_cta_click" data-track-location="home_hero">
-              Get the free starter
-            </Link>
-            <Link href="/shop" className="btn btn-outline btn-lg" data-track="shop_cta_click" data-track-location="home_hero">
-              {shopOpen ? "Visit the shop" : "See what's coming"}
-            </Link>
+      <section className="home-hero" aria-labelledby="home-hero-title">
+        <div className="container home-hero-split">
+          <div className="home-hero-copy">
+            <p className="home-eyebrow">{copy.home.eyebrow}</p>
+            <h1 id="home-hero-title">{copy.home.heroTitle}</h1>
+            <p className="lead">{copy.home.heroLead}</p>
+            <div className="btn-row">
+              <Link href="/shop" className="btn btn-terra btn-lg" data-track="cta_shop">
+                See what&apos;s new
+              </Link>
+              <Link href="/whats-next" className="home-link-arrow">
+                Explore what&apos;s next
+              </Link>
+            </div>
           </div>
-          {!shopOpen ? (
-            <p className="rf-launch-note">The shop opens {SHOP_OPENS_LABEL}.</p>
-          ) : null}
-        </div>
-      </section>
-
-      <section id="how-it-works" className="section section--paper" aria-labelledby="how-title">
-        <div className="container">
-          <span className="rf-eyebrow">How it works</span>
-          <h2 id="how-title" className="h-lg mt-3" style={{ maxWidth: "24ch" }}>
-            {copy.home.howTitle}
-          </h2>
-          <p className="lead mt-3" style={{ maxWidth: "60ch" }}>
-            {copy.home.problemBody}
-          </p>
-          <div className="rf-steps">
-            {steps.map((s) => (
-              <div key={s.title} className="rf-step">
-                <h3>{s.title}</h3>
-                <p>{s.body}</p>
-              </div>
-            ))}
+          <div className="home-hero-visual">
+            <Image
+              src="/images/teachers-hero.png"
+              alt="The Rooted Learner tree-ring mark"
+              width={720}
+              height={900}
+              priority
+            />
           </div>
         </div>
       </section>
 
-      <section className="section section--beige" aria-labelledby="series-title">
-        <div className="container">
-          <span className="rf-eyebrow">The collection</span>
-          <h2 id="series-title" className="h-lg mt-3">
-            Four series. One way of teaching.
+      {shopIsOpen ? (
+        <section className="section" aria-labelledby="new-this-week-title">
+          <div className="container">
+            <h2 id="new-this-week-title">New this week</h2>
+            <div className="mt-4">
+              <ShopProductGrid limit={4} />
+            </div>
+          </div>
+        </section>
+      ) : (
+        <section className="section home-launch" id="notify" aria-labelledby="launch-title">
+          <div className="container container--narrow">
+            <h2 id="launch-title">{copy.home.launchTitle}</h2>
+            <p className="lead mt-3">{copy.home.launchBody}</p>
+            <div className="mt-4">
+              <LaunchForm source="home-launch" buttonText="Get notified" />
+            </div>
+            <p className="muted mt-3">{copy.forms.studentNotice}</p>
+          </div>
+        </section>
+      )}
+
+      <section className="section" aria-labelledby="home-problem-title">
+        <div className="container container--narrow">
+          <h2 id="home-problem-title" className="sr-only">
+            The work on your plate
           </h2>
-          <div className="series-grid">
-            {SERIES.map((s) => (
-              <article
-                key={s.slug}
-                className="series-tile"
-                style={{ "--series-accent": s.accent } as CSSProperties}
-              >
-                <span className="series-chip">{s.subject}</span>
-                <h3>{s.name}</h3>
-                <p className="series-line">{s.line}</p>
-                <p>{s.body}</p>
+          <p className="lead">{copy.home.pain}</p>
+          <p className="mt-3">{copy.home.pivot}</p>
+        </div>
+      </section>
+
+      <section className="section section--beige" aria-labelledby="framework-title">
+        <div className="container">
+          <h2 id="framework-title">{copy.home.frameworkTitle}</h2>
+          <div className="home-framework-grid mt-4">
+            {copy.framework.map((item) => (
+              <article key={item.title} className="card home-framework-card">
+                <h3>{item.title}</h3>
+                <p>{item.line}</p>
               </article>
             ))}
           </div>
-          <div className="btn-row mt-4">
-            <Link href="/shop" className="btn btn-primary">
-              Browse the shop
+          <p className="mt-4">
+            <Link href="/blog/the-rooted-learning-framework" className="home-link-arrow">
+              {copy.home.frameworkLink}
+            </Link>
+          </p>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="collection-title">
+        <div className="container">
+          <h2 id="collection-title">The collection</h2>
+          {shopIsOpen ? (
+            <div className="mt-4">
+              <ShopProductGrid />
+            </div>
+          ) : (
+            <div className="home-series-grid mt-4">
+              {seriesTiles.map((series) => (
+                <article key={series.name} className={`home-series home-series--${series.tone}`}>
+                  <p className="chip-tag">Coming Jan 10</p>
+                  <h3>{series.name}</h3>
+                  <p>{series.line}</p>
+                </article>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+
+      <section className="section section--beige" aria-labelledby="michelle-title">
+        <div className="container home-michelle">
+          {headshotExists ? (
+            <Image
+              src="/headshot.jpg"
+              alt="Michelle Pokodner, founder of The Rooted Learner"
+              width={440}
+              height={550}
+            />
+          ) : null}
+          <div>
+            <h2 id="michelle-title">{copy.home.michelleTitle}</h2>
+            <ul className="home-michelle-lines">
+              {copy.home.michelleLines.map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+            </ul>
+            <Link href="/about" className="home-link-arrow">
+              About Michelle
             </Link>
           </div>
         </div>
       </section>
 
-      <section className="rf-band" aria-labelledby="home-starter">
-        <div className="container rf-band-inner">
-          <div>
-            <h2 id="home-starter">Try it Monday, free</h2>
-            <p className="mt-3">
-              The Root &amp; Rise starter gives you ten trauma-informed openings and closings that
-              slot into any lesson. It&apos;s the fastest way to see how Rooted Foundations works.
-            </p>
-          </div>
-          <StarterSignup location="home" tone="dark" />
-        </div>
-      </section>
-
-      <section className="section" aria-labelledby="home-paths">
-        <div className="container">
-          <h2 id="home-paths" className="sr-only">
-            More from The Rooted Learner
-          </h2>
-          <div className="grid grid-2">
-            <article className="card">
-              <span className="rf-eyebrow">Coming spring 2027</span>
-              <h3 className="h-md mt-3">The Rooted Collective</h3>
-              <p className="muted mt-3">
-                A membership for teachers who want the full library, weekly teacher-reviewed
-                passage sets and a monthly live session. We design, review and share our own work.
-              </p>
-              <Link href="/collective" className="link-arrow mt-3">
-                Learn about the Collective
-              </Link>
-            </article>
-            <article className="card">
-              <span className="rf-eyebrow">For schools</span>
-              <h3 className="h-md mt-3">Support your HQIM, don&apos;t replace it</h3>
-              <p className="muted mt-3">
-                School licenses, PD and an implementation audit that help teachers use your adopted
-                curriculum more faithfully.
-              </p>
-              <Link href="/districts" className="link-arrow mt-3">
-                For schools
-              </Link>
-            </article>
-          </div>
+      <section className="section" aria-labelledby="whats-next-preview-title">
+        <div className="container container--narrow">
+          <h2 id="whats-next-preview-title">{copy.home.nextTitle}</h2>
+          <p className="mt-3">{copy.home.nextBody}</p>
+          <p className="mt-4">
+            <Link href="/whats-next" className="home-link-arrow">
+              See what&apos;s next
+            </Link>
+          </p>
         </div>
       </section>
 
       {latestPosts.length > 0 && (
-        <section className="home-blog section section--beige">
+        <section className="home-blog section" aria-labelledby="home-blog-title">
           <div className="container">
             <div className="home-blog-header">
               <span className="home-eyebrow">From the field</span>
-              <h2>Latest from the blog</h2>
+              <h2 id="home-blog-title">From the blog</h2>
             </div>
             <div className="home-blog-grid">
               {latestPosts.map((post) => (
@@ -207,18 +227,15 @@ export default async function Home() {
         </section>
       )}
 
-      <section className="home-founder" aria-labelledby="home-founder-title">
-        <div className="container home-founder-inner">
-          <div>
-            <h2 id="home-founder-title">Made by a teacher who&apos;s been in your seat.</h2>
-            <p>Michelle Pokodner · Curriculum Specialist and Founder, The Rooted Learner</p>
+      <section className="section home-final" aria-labelledby="final-signup-title">
+        <div className="container container--narrow">
+          <h2 id="final-signup-title">{copy.home.finalTitle}</h2>
+          <div className="mt-4">
+            <LaunchForm source="home-final" buttonText="Get notified" />
           </div>
-          <Link href="/about" className="btn btn-lg home-founder-cta">
-            Read my story
-          </Link>
+          <p className="muted mt-3">{copy.forms.studentNotice}</p>
         </div>
       </section>
-      <div className="home-founder-buffer" aria-hidden="true" />
     </>
   );
 }

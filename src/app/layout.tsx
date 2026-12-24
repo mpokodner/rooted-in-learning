@@ -31,11 +31,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.therootedlearner.com"),
   title: {
-    default: "The Rooted Learner — standards-aligned grouping for grades 3–8 ELA",
+    default: "Everything you're asked to teach, woven into one plan.",
     template: "%s — The Rooted Learner",
   },
   description:
-    "A standards-aligned grouping companion for grades 3–8 ELA, plus educator resources from a classroom educator who also writes the code.",
+    "Grades 3–8 ELA and math resources that work alongside the curriculum you already have.",
   keywords: [
     "AI for educators",
     "education technology",
@@ -68,9 +68,9 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     siteName: "The Rooted Learner",
-    title: "The Rooted Learner — standards-aligned grouping for grades 3–8 ELA",
+    title: "Everything you're asked to teach, woven into one plan.",
     description:
-      "A standards-aligned grouping companion for grades 3–8 ELA, plus educator resources from a classroom educator who also writes the code.",
+      "Grades 3–8 ELA and math resources that work alongside the curriculum you already have.",
     images: [
       {
         url: "/og-image.png",
@@ -82,9 +82,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "The Rooted Learner — standards-aligned grouping for grades 3–8 ELA",
+    title: "Everything you're asked to teach, woven into one plan.",
     description:
-      "A standards-aligned grouping companion for grades 3–8 ELA, plus educator resources from a classroom educator who also writes the code.",
+      "Grades 3–8 ELA and math resources that work alongside the curriculum you already have.",
     images: ["/og-image.png"],
   },
   icons: {

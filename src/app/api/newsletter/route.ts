@@ -190,7 +190,7 @@ type StarterArgs = {
 };
 
 /**
- * Root & Rise starter signup. New subscribers join the starter sequence.
+ * Rooted Rhythms starter signup. New subscribers join the starter sequence.
  * Existing subscribers (for example, guide readers) get the starter email
  * once, and their current sequence is left alone.
  */

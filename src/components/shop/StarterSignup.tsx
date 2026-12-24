@@ -12,8 +12,8 @@ type Props = {
 };
 
 /**
- * Free Root & Rise starter signup. Posts to /api/newsletter with
- * leadMagnet "root-rise-starter", which sends the welcome email and enrolls
+ * Free Rooted Rhythms starter signup. Posts to /api/newsletter with
+ * leadMagnet "rooted-rhythms-starter", which sends the welcome email and enrolls
  * the subscriber in the starter sequence (see src/lib/starter-sequence.ts).
  */
 export default function StarterSignup({
@@ -38,7 +38,7 @@ export default function StarterSignup({
         body: JSON.stringify({
           email,
           source: `starter-${location}`,
-          leadMagnet: "root-rise-starter",
+          leadMagnet: "rooted-rhythms-starter",
           website: new FormData(e.currentTarget).get("website"),
         }),
       });

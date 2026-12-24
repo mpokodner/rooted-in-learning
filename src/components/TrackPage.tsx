@@ -10,7 +10,7 @@ function viewEvent(pathname: string): { name: string; category: string } | null 
   if (pathname.startsWith("/blog/") && pathname.length > "/blog/".length) {
     return { name: "blog_post_view", category: "blog" };
   }
-  if (pathname === "/aligned") return { name: "aligned_page_view", category: "aligned" };
+  if (pathname === "/whats-next" || pathname === "/aligned") return { name: "aligned_page_view", category: "aligned" };
   if (pathname === "/aligned/pilot") return { name: "pilot_page_view", category: "aligned" };
   return null;
 }

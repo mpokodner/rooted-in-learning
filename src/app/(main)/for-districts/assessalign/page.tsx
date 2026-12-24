@@ -112,7 +112,7 @@ export default function AssessAlignPage() {
         <div className="container">
           <Notice>
             This page remains available while we introduce {PRODUCT_NAME}.{" "}
-            <Link href="/aligned">Read about {PRODUCT_NAME}</Link>.
+            <Link href="/whats-next">Read about {PRODUCT_NAME}</Link>.
           </Notice>
         </div>
       </section>

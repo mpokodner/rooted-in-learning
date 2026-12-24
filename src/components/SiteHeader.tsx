@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { nav } from "@/config/site";
+import HeaderCart from "@/components/shop/HeaderCart";
 
 const MenuIcon = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
@@ -106,6 +107,7 @@ export default function SiteHeader() {
           </nav>
 
           <div className="header-actions">
+            <HeaderCart />
             <button
               type="button"
               className="mobile-toggle"

@@ -3,6 +3,7 @@ import SiteFooter from "@/components/SiteFooter";
 import SiteAnimations from "@/components/SiteAnimations";
 import SkipLink from "@/components/ui/SkipLink";
 import TrackPage from "@/components/TrackPage";
+import "@/styles/foundations.css";
 
 export default function MainLayout({
   children,

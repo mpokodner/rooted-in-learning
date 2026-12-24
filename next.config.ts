@@ -17,6 +17,7 @@ const nextConfig: NextConfig = {
       { source: "/partner", destination: "/districts", permanent: true },
       { source: "/insights", destination: "/blog", permanent: true },
       { source: "/insights/:slug", destination: "/blog/:slug", permanent: true },
+      { source: "/checkout", destination: "/cart", permanent: false },
       { source: "/products", destination: "/shop", permanent: true },
       { source: "/products/lessons", destination: "/shop", permanent: true },
       { source: "/products/teacher-tools", destination: "/shop", permanent: true },

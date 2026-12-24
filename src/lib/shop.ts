@@ -36,6 +36,20 @@ export type ShopProduct = {
   subject: ShopSubject;
   isNew: boolean;
   domain?: string;
+  /**
+   * The product's id in the Supabase products table. Add it when the product
+   * has a Stripe price and a download file; the card then shows Add to cart.
+   * Checkout reads the price from the database, never from this file.
+   */
+  productId?: string;
+};
+
+/** What the cart stores for a product. */
+export type CartProduct = {
+  id: string;
+  name: string;
+  price: number; // cents
+  gradeLabel?: string;
 };
 
 /** Launch catalog. Empty until real covers and prices are ready. */

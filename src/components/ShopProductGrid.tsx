@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { formatPrice, shopProducts, type ShopProduct } from "@/lib/shop";
+import AddToCartButton from "@/components/shop/AddToCartButton";
+import { isShopOpen, SHOP_OPENS_LABEL } from "@/lib/commerce";
 
 function ProductCard({ product }: { product: ShopProduct }) {
   return (
@@ -22,6 +24,20 @@ function ProductCard({ product }: { product: ShopProduct }) {
         <p>{product.description}</p>
         <p className="price">{formatPrice(product.priceCents)}</p>
       </Link>
+      {product.productId ? (
+        <div className="product-foot">
+          <AddToCartButton
+            product={{
+              id: product.productId,
+              name: product.name,
+              price: product.priceCents,
+              gradeLabel: product.gradeLabel,
+            }}
+            shopOpen={isShopOpen()}
+            opensLabel={SHOP_OPENS_LABEL}
+          />
+        </div>
+      ) : null}
     </article>
   );
 }

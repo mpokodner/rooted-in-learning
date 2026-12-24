@@ -15,6 +15,10 @@ const FILES = [
   "src/app/(main)/contact/page.tsx",
   "src/app/(main)/contact/ContactForm.tsx",
   "src/app/(main)/about/page.tsx",
+  "src/app/(main)/shop/page.tsx",
+  "src/app/(main)/free/page.tsx",
+  "src/lib/starter-sequence.ts",
+  "src/lib/shop.ts",
 ];
 
 const BANNED = [
@@ -27,6 +31,8 @@ const BANNED = [
   /raise\s+scores/i,
   /replace.{0,40}screener/i,
   /named district/i,
+  /replaces?\s+your\s+curriculum/i,
+  /teachers\s*pay\s*teachers|\bTpT\b/i,
 ];
 
 describe("phase1 claims guardrail", () => {

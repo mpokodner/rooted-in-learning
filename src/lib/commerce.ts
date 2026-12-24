@@ -2,17 +2,17 @@
  * Shop gate for The Rooted Learner.
  *
  * Nothing is for sale before launch (DECISIONS.md, 2026-12-13). The shop
- * opens at midnight Eastern on January 10, 2027, and only if the
+ * opens at midnight Eastern on January 26, 2027, and only if the
  * NEXT_PUBLIC_COMMERCE_ENABLED flag is also "true". Both must hold, so a
  * mistaken flag flip before launch still can't take a payment.
  *
  * Stripe webhook + download-token APIs stay in place either way.
  */
 
-/** Midnight, January 10, 2027, America/New_York (EST, UTC−5). */
-export const SHOP_OPENS_AT = new Date("2027-01-10T05:00:00Z");
+/** Midnight, January 26, 2027, America/New_York (EST, UTC−5). */
+export const SHOP_OPENS_AT = new Date("2027-01-26T05:00:00Z");
 
-export const SHOP_OPENS_LABEL = "January 10, 2027";
+export const SHOP_OPENS_LABEL = "January 26, 2027";
 
 /** Digital licenses are single-classroom; one of each product per order. */
 export const MAX_QUANTITY_PER_PRODUCT = 1;

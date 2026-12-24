@@ -42,10 +42,10 @@ describe("POST /api/checkout launch gate", () => {
     vi.unstubAllEnvs();
   });
 
-  it("refuses checkout before January 10, 2027 even with the flag on", async () => {
+  it("refuses checkout before January 26, 2027 even with the flag on", async () => {
     vi.stubEnv("NEXT_PUBLIC_COMMERCE_ENABLED", "true");
     vi.useFakeTimers();
-    vi.setSystemTime(new Date("2027-01-09T23:00:00Z"));
+    vi.setSystemTime(new Date("2027-01-26T04:00:00Z"));
     const { POST } = await import("../route");
     const res = await POST(req({ items: [{ product_id: "p1" }] }));
     expect(res.status).toBe(503);
@@ -55,7 +55,7 @@ describe("POST /api/checkout launch gate", () => {
   it("dedupes items and charges one license each after launch", async () => {
     vi.stubEnv("NEXT_PUBLIC_COMMERCE_ENABLED", "true");
     vi.useFakeTimers();
-    vi.setSystemTime(new Date("2027-01-10T06:00:00Z"));
+    vi.setSystemTime(new Date("2027-01-26T06:00:00Z"));
     const { POST } = await import("../route");
     const res = await POST(
       req({ items: [{ product_id: "p1", quantity: 4 }, { product_id: "p1" }, { product_id: "p2", quantity: 2 }] })
@@ -71,7 +71,7 @@ describe("POST /api/checkout launch gate", () => {
   it("rejects malformed product ids", async () => {
     vi.stubEnv("NEXT_PUBLIC_COMMERCE_ENABLED", "true");
     vi.useFakeTimers();
-    vi.setSystemTime(new Date("2027-01-10T06:00:00Z"));
+    vi.setSystemTime(new Date("2027-01-26T06:00:00Z"));
     const { POST } = await import("../route");
     const res = await POST(req({ items: [{ product_id: 42 }] }));
     expect(res.status).toBe(400);

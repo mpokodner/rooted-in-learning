@@ -10,6 +10,7 @@ import {
   starterDownloadUrl,
 } from "@/lib/starter-sequence";
 import { getRatelimit } from "@/lib/ratelimit";
+import { SHOP_OPENS_LABEL } from "@/lib/commerce";
 
 export async function POST(request: NextRequest) {
   try {
@@ -196,7 +197,7 @@ type StarterArgs = {
 async function handleStarterSignup({ supabase, email, name, source, referrer, existing }: StarterArgs) {
   const downloadUrl = starterDownloadUrl();
   const readyMessage = "The starter is on its way to your inbox. Check your promotions folder if you don't see it.";
-  const holdingMessage = "You're on the list. The starter lands in your inbox by January 10.";
+  const holdingMessage = `You're on the list. The starter lands in your inbox by ${SHOP_OPENS_LABEL}.`;
 
   if (existing) {
     if (isStarterSource(existing.source)) {

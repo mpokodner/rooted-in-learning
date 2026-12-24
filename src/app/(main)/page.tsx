@@ -156,7 +156,7 @@ export default async function Home() {
             <div className="home-series-grid mt-4">
               {seriesTiles.map((series) => (
                 <article key={series.name} className={`home-series home-series--${series.tone}`}>
-                  <p className="chip-tag">Coming Jan 10</p>
+                  <p className="chip-tag">Coming Jan 26</p>
                   <h3>{series.name}</h3>
                   <p>{series.line}</p>
                 </article>

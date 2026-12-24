@@ -11,7 +11,7 @@ export const copy = {
     heroTitle: "Everything you're asked to teach, woven into one plan.",
     heroLead:
       "Your data decides what's next. Built to work alongside the curriculum you already have.",
-    launchTitle: "Rooted Foundations launches January 10, 2027.",
+    launchTitle: "Rooted Foundations launches January 26, 2027.",
     launchBody: "Join the list for launch-day pricing and a free sample passage set.",
     pain: "You're asked to add science of reading, SEL, ML supports and AI, on top of your curriculum, with no extra time.",
     pivot: "Rooted Foundations weaves it in, so you don't have to.",
@@ -26,7 +26,7 @@ export const copy = {
     nextTitle: "We're also building AlignED, a pilot that turns student answers into next steps.",
     nextBody:
       "ScholarGen custom passages come first. AlignED is the pilot that uses those answers to choose what to teach next.",
-    finalTitle: "Be first in line on January 10.",
+    finalTitle: "Be first in line on January 26.",
   },
   whatsNext: {
     eyebrow: "What's Next",
@@ -95,8 +95,8 @@ export const copy = {
   },
   shop: {
     collection: "Rooted Foundations",
-    launchHeading: "Launching January 10, 2027",
-    homeHeading: "Coming January 10",
+    launchHeading: "Launching January 26, 2027",
+    homeHeading: "Coming January 26",
     launchBody:
       "Grades 3–8 ELA and math resources that work alongside the curriculum you already have. Join the list to get launch-day pricing and a free sample.",
   },
